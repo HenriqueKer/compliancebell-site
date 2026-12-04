@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free website compliance scan: accessibility, cookies, GPC · SiteScan</title>
+<meta name="description" content="Free scan of your website in a real browser: WCAG accessibility, trackers before cookie consent, Global Privacy Control, the EU withdrawal button and more. PDF report with evidence by e-mail.">
+<meta name="theme-color" content="#0c1222">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <a class="brand" href="./"><img src="favicon.svg" alt="" width="26" height="26"><span data-brand>SiteScan</span></a>
+ <nav><a href="#checks">What we check</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+ <p class="kicker">Accessibility · Privacy · EU consumer law</p>
+ <h1>Find the website problems that lead to demand letters, before a lawyer does.</h1>
+ <p class="lead">We open your site in a real browser and run the same kind of automated tests that plaintiffs' firms use: WCAG accessibility errors, ad pixels firing before cookie consent, Global Privacy Control ignored, a missing EU withdrawal button. You get a dated PDF with the evidence.</p>
+ <form id="scan" class="scanform" novalidate>
+  <input id="url" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" aria-label="Website address" required>
+  <input id="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="E-mail for the report" required>
+  <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span>Scan my site free</button>
+ </form>
+ <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ <p class="fine">Free · no account · homepage plus 2 inner pages · report in your inbox in a few minutes</p>
+</div></section>
+
+<section id="checks"><div class="wrap">
+ <h2>What we check</h2>
+ <p class="sub">Ten automated checks tied to the rules that generate most complaints and lawsuits against small online businesses in the US and EU.</p>
+ <div class="table">
+  <div class="tr th"><div>Check</div><div>Rule</div><div>How we test it</div></div>
+  <div class="tr"><div><b>Automated WCAG checks</b></div><div>ADA Title III (US) · European Accessibility Act · WCAG 2.2 AA</div><div>axe-core on your homepage and inner pages (product, cart, contact…): missing alt text, unlabeled buttons and fields, low contrast.</div></div>
+  <div class="tr"><div><b>Accessibility statement</b></div><div>European Accessibility Act, Annex V</div><div>Looks for a statement link in 12 languages.</div></div>
+  <div class="tr"><div><b>Overlay widgets</b></div><div>ADA · FTC order against accessiBe (2025)</div><div>Detects accessibility overlays. They don't fix the code and are often named in lawsuits.</div></div>
+  <div class="tr"><div><b>Online withdrawal button</b></div><div>EU Directive 2023/2673 (from 19 June 2026)</div><div>For shops selling to the EU: a withdrawal function, not just a returns policy page.</div></div>
+  <div class="tr"><div><b>Trackers before consent</b></div><div>ePrivacy Art. 5(3) · GDPR</div><div>Records every ad and analytics request and cookie set before any click on your banner.</div></div>
+  <div class="tr"><div><b>"Reject" on the first layer</b></div><div>GDPR Art. 7 · EDPB guidance</div><div>Checks the cookie banner offers rejecting as easily as accepting.</div></div>
+  <div class="tr"><div><b>Global Privacy Control honoured</b></div><div>CCPA §7025 and about a dozen US state laws</div><div>A second visit with the GPC signal on. We compare which ad pixels still fire.</div></div>
+  <div class="tr"><div><b>"Do Not Sell or Share" link</b></div><div>CCPA §1798.135</div><div>Finds the opt-out or "Your Privacy Choices" link.</div></div>
+  <div class="tr"><div><b>Privacy policy linked</b></div><div>CalOPPA · GDPR Art. 13</div><div>Checks a privacy policy is reachable from the homepage.</div></div>
+  <div class="tr"><div><b>Auto-renewal disclosures</b></div><div>California auto-renewal law · FTC (ROSCA)</div><div>For subscription sites: renewal terms and an online way to cancel.</div></div>
+ </div>
+</div></section>
+
+<section id="how" class="alt"><div class="wrap">
+ <h2>How it works</h2>
+ <div class="cards">
+  <div class="card"><div class="n">1</div><h3>Real browser, real visit</h3><p>Our scanner loads your site in Chrome from the US, like a customer would, and records every request, cookie and page element.</p></div>
+  <div class="card"><div class="n">2</div><h3>Two visits, compared</h3><p>One normal visit, one with Global Privacy Control switched on. If the same ad pixels fire both times, the report shows exactly which ones.</p></div>
+  <div class="card"><div class="n">3</div><h3>Evidence you can act on</h3><p>A PDF with each finding, why it matters, a suggested fix, the date and a SHA-256 fingerprint so you can show what the site looked like on that day.</p></div>
+ </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+ <h2>Pricing</h2>
+ <div class="plans">
+  <div class="plan"><h3>Free scan</h3><div class="price">$0</div><ul><li>Homepage + 2 inner pages</li><li>All 10 checks</li><li>PDF report by e-mail</li></ul><a class="btn ghost" href="#scan">Scan my site</a></div>
+  <div class="plan hot"><h3>Monthly monitoring</h3><div class="price">Opening soon</div><ul><li>Up to 25 pages, every month</li><li>"What changed" report each month</li><li>Report history with fingerprints</li></ul><p class="fine">Run a free scan and we'll e-mail you when monitoring opens. No other e-mails.</p></div>
+ </div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap narrow">
+ <h2>FAQ</h2>
+ <details><summary>Is a clean report proof that my site is compliant?</summary><p>No. Automated tests find roughly a third of WCAG problems, and privacy laws depend on facts a scanner can't see (your contracts, your data flows). The report is evidence of what our scanner observed on a given date. It is not legal advice or a certification.</p></details>
+ <details><summary>Why do results depend on where you scan from?</summary><p>Many cookie banners and privacy tools behave differently by country. We scan from the US and say so in every report. EU-only rules (like pre-consent cookies) are marked "Review" when the visitor isn't in the EU.</p></details>
+ <details><summary>My site blocked the scan. Why?</summary><p>Some sites sit behind bot protection (for example Cloudflare challenges). Instead of sending you a report built on a block page, we tell you the scan was blocked.</p></details>
+ <details><summary>What do you do with my e-mail and the results?</summary><p>We use your e-mail to send the report (and, if you scanned for free, one message when monitoring opens). We keep a short summary of the results. Ask us and we'll delete both.</p></details>
+ <details><summary>Do you change anything on my site?</summary><p>No. We only load pages, scroll them and read what the browser sees. We never submit forms, log in or click "accept" on cookie banners.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap row">
+ <span><span data-brand>SiteScan</span> is an automated testing tool, not a law firm. Nothing here is legal advice.</span>
+ <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+</div></footer>
+
+<script src="config.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+document.querySelectorAll('[data-brand]').forEach((e) => { e.textContent = CONFIG.brand; });
+const ERR = { 'invalid email': 'Please check the e-mail address.', 'invalid url': 'Please enter a public website address, like yourstore.com.', 'rate limit': "You've reached today's limit of free scans. Try again tomorrow.", busy: 'Lots of scans right now. Please try again in an hour.' };
+$('#scan').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const url = $('#url').value.trim(), email = $('#email').value.trim();
+  const say = (t, ok) => { $('#msg').textContent = t; $('#msg').className = `msg ${ok ? 'ok' : 'bad'}`; };
+  if (!/^(https?:\/\/)?[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(url)) return say(ERR['invalid url']);
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) return say(ERR['invalid email']);
+  const btn = e.target.querySelector('button'); btn.disabled = true; btn.classList.add('loading'); say('');
+  try {
+    const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/ss_request_scan`, { method: 'POST', headers: { apikey: CONFIG.anonKey, authorization: `Bearer ${CONFIG.anonKey}`, 'content-type': 'application/json' }, body: JSON.stringify({ p_url: url, p_email: email }) });
+    const body = await r.json().catch(() => null);
+    if (!r.ok) { const k = Object.keys(ERR).find((k) => String(body?.message ?? '').includes(k)); say(ERR[k] ?? 'Something went wrong. Please try again.'); }
+    else { if (window.plausible) plausible('scan'); location.href = `scan.html?t=${encodeURIComponent(body)}`; return; }
+  } catch { say('No connection. Please try again.'); }
+  btn.disabled = false; btn.classList.remove('loading');
+});
+</script>
+</body></html>
