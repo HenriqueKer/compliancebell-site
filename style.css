@@ -64,6 +64,7 @@ footer .row { justify-content: space-between; }
 .bar { height: 6px; background: #e2e8f0; border-radius: 6px; overflow: hidden; margin: 16px 0 6px; }
 .bar i { display: block; height: 100%; width: 30%; background: var(--blue); border-radius: 6px; animation: b 1.6s ease-in-out infinite; }
 @keyframes b { 0% { margin-left: -30%; } 100% { margin-left: 100%; } }
+.ticks { padding-left: 20px; color: var(--ink2); margin: 0 0 16px; } .ticks li { margin: 4px 0; }
 .legal h2 { font-size: 22px; margin-top: 28px; }
 @media (max-width: 760px) {
   .top nav { display: none; }

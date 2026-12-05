@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your monitoring · SiteScan</title><meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap row"><a class="brand" href="./"><img src="favicon.svg" alt="" width="26" height="26"><span data-brand>SiteScan</span></a></div></header>
+<main><section><div class="wrap narrow">
+ <div class="status">
+  <h1 style="font-size:30px" id="h">Loading…</h1>
+  <p class="sub" id="p" style="margin:0"></p>
+  <div id="hist"></div>
+  <div id="cancelBox" hidden style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
+   <h2 style="font-size:20px">Cancel monitoring</h2>
+   <p class="sub" style="margin:0 0 12px">Billing stops at the end of the month you've paid for, and you keep getting reports until then. No questions asked.</p>
+   <button class="btn ghost" id="cancel" type="button">Cancel monitoring</button>
+   <p class="msg" id="msg" role="status"></p>
+  </div>
+ </div>
+ <p class="fine" style="text-align:center"><a href="./">← SiteScan home</a></p>
+</div></section></main>
+<script src="config.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+document.querySelectorAll('[data-brand]').forEach((e) => { e.textContent = CONFIG.brand; });
+const t = new URLSearchParams(location.search).get('t');
+const day = (d) => d ? new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) : '';
+const rpc = async (fn, body) => {
+  const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: CONFIG.anonKey, authorization: `Bearer ${CONFIG.anonKey}`, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j?.message || 'error');
+  return j;
+};
+const notFound = () => { $('#h').textContent = 'Link not found'; $('#p').textContent = 'Use the "Manage or cancel" link at the bottom of any monitoring e-mail.'; };
+async function load() {
+  if (!t) return notFound();
+  let s;
+  try { s = (await rpc('ss_site_status', { p_token: t }))[0]; } catch { return notFound(); }
+  if (!s) return notFound();
+  const st = {
+    pending: ['Not active yet', "We haven't received a payment for this site. If you just paid, it can take up to an hour to show here."],
+    active: s.cancel_requested
+      ? ['Cancelled, active until the end of the paid month', `You'll get reports until ${day(s.paid_until) || 'the end of the paid month'}, then billing stops.`]
+      : ['Active', `Next scan: ${day(s.next_scan_at) || 'within the hour'}.${s.paid_until ? ` Paid until ${day(s.paid_until)}, then it renews monthly.` : ''}`],
+    past_due: ['Payment problem', "Paddle couldn't charge your last payment and will retry. Scans are paused until it goes through. Check the e-mail from Paddle to update your card."],
+    cancelled: ['Cancelled', 'Monitoring for this site has ended. You can start again from a new free scan at any time.'],
+  }[s.status] ?? [s.status, ''];
+  $('#h').textContent = `${s.host}: ${st[0]}`;
+  $('#p').textContent = st[1];
+  const rows = (s.history ?? []).map((x) => {
+    const c = x.counts ?? {};
+    const res = x.status === 'done' ? `${c.fail ?? 0} issue${c.fail === 1 ? '' : 's'}, ${c.warn ?? 0} to review · ${x.pages ?? '?'} pages` : x.status === 'blocked' ? 'Blocked by the site' : "Didn't finish";
+    return `<div class="check" style="grid-template-columns:120px 1fr"><div><span style="white-space:nowrap" class="pill ${x.status === 'done' ? (c.fail ? 'fail' : c.warn ? 'warn' : 'pass') : 'warn'}">${esc(day(x.at).replace(/, \d{4}$/, ''))}</span></div><div>${esc(res)}</div></div>`;
+  }).join('');
+  $('#hist').innerHTML = rows ? `<h2 style="font-size:20px;margin-top:22px">Past reports</h2><p class="fine" style="margin:0 0 6px">Each report was e-mailed to you as a PDF.</p>${rows}` : '';
+  $('#cancelBox').hidden = !(s.status === 'active' || s.status === 'past_due') || s.cancel_requested;
+}
+$('#cancel').onclick = async () => {
+  $('#cancel').disabled = true;
+  try { await rpc('ss_site_cancel', { p_token: t }); $('#msg').className = 'msg ok'; $('#msg').textContent = 'Cancelled. Billing stops at the end of the paid month.'; setTimeout(load, 1200); }
+  catch { $('#msg').className = 'msg bad'; $('#msg').textContent = 'Something went wrong. Please try again.'; $('#cancel').disabled = false; }
+};
+load();
+</script>
+</body></html>

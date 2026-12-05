@@ -32,7 +32,8 @@ function show(s) {
     $('#p').textContent = 'The full PDF report, with evidence and suggested fixes, is in your inbox.';
     const rows = s.summary.checks.filter((x) => x.status !== 'na').sort((a, b) => ORDER[a.status] - ORDER[b.status]);
     $('#list').innerHTML = `<div style="margin-top:18px">${rows.map((x) => `<div class="check"><div><span class="pill ${x.status}">${LABEL[x.status]}</span></div><div><b>${esc(x.title)}</b><div style="color:var(--ink2);font-size:15px">${esc(x.summary)}</div></div></div>`).join('')}</div>
-      <p class="fine">Automated scan from ${esc(where(s.summary.scannedFrom))} on ${new Date(s.summary.scannedAt).toUTCString()}. Not legal advice or a certification of compliance.</p>`;
+      <p class="fine">Automated scan from ${esc(where(s.summary.scannedFrom))} on ${new Date(s.summary.scannedAt).toUTCString()}. Not legal advice or a certification of compliance.</p>
+      <p style="margin-top:18px"><a class="btn" href="monitor.html?t=${encodeURIComponent(t)}">Monitor ${esc(s.host)} every month →</a></p>`;
   }
   if (['queued', 'running'].includes(s.status)) timer = setTimeout(poll, 4000);
 }

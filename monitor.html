@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monthly monitoring · SiteScan</title><meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap row"><a class="brand" href="./"><img src="favicon.svg" alt="" width="26" height="26"><span data-brand>SiteScan</span></a></div></header>
+<main><section><div class="wrap narrow">
+ <div class="status">
+  <h1 style="font-size:30px" id="h">Loading…</h1>
+  <p class="sub" id="p" style="margin:0 0 18px"></p>
+  <div id="offer" hidden>
+   <ul class="ticks">
+    <li>A full scan of up to <b data-pages>25</b> pages, every month, in a real browser.</li>
+    <li>A "what changed" e-mail: new problems, what you fixed, what is still open.</li>
+    <li>The dated PDF report with its SHA-256 fingerprint, every month.</li>
+    <li>Cancel any time from your manage page. Billing stops at the end of the paid month.</li>
+   </ul>
+   <p class="price" id="price"></p>
+   <button class="btn" id="buy" type="button">Start monitoring <span class="spin"></span></button>
+   <p class="msg" id="msg" role="status"></p>
+   <p class="fine">Payment is handled by Paddle, our merchant of record, which also handles sales tax and VAT. The renewal date, price and how to cancel are shown before you pay.</p>
+  </div>
+ </div>
+ <p class="fine" style="text-align:center"><a href="./">← Back to the free scan</a></p>
+</div></section></main>
+<script src="config.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+document.querySelectorAll('[data-brand]').forEach((e) => { e.textContent = CONFIG.brand; });
+document.querySelectorAll('[data-pages]').forEach((e) => { e.textContent = CONFIG.monitorPages ?? 25; });
+const t = new URLSearchParams(location.search).get('t');
+const rpc = async (fn, body) => {
+  const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: CONFIG.anonKey, authorization: `Bearer ${CONFIG.anonKey}`, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j?.message || 'error');
+  return j;
+};
+const open = Boolean(CONFIG.paddleToken && CONFIG.monitorPriceId);
+async function start() {
+  if (!t) { $('#h').textContent = 'Link not found'; $('#p').textContent = 'Use the "Monitor every month" button in your scan e-mail, or run a free scan first.'; return; }
+  let site;
+  try { site = (await rpc('ss_start_monitor', { p_scan_token: t }))[0]; } catch { $('#h').textContent = 'Link not found'; $('#p').textContent = 'Use the "Monitor every month" button in your scan e-mail, or run a free scan first.'; return; }
+  const manage = `manage.html?t=${encodeURIComponent(site.site_token)}`;
+  if (site.status === 'active' || site.status === 'past_due') { location.replace(manage); return; }
+  $('#h').textContent = `Monitor ${site.host} every month`;
+  if (!open) { $('#p').textContent = "Monitoring isn't open yet. We'll e-mail you once, when it opens."; return; }
+  $('#p').textContent = 'We rescan the site every month and tell you what changed since the last report.';
+  $('#price').textContent = CONFIG.monitorPriceLabel || '';
+  $('#offer').hidden = false;
+  $('#buy').onclick = () => {
+    $('#buy').disabled = true; $('#buy').classList.add('loading');
+    const go = () => {
+      if (!window.__paddleReady) {
+      window.__paddleReady = true;
+      if (CONFIG.paddleEnv === 'sandbox') Paddle.Environment.set('sandbox');
+      Paddle.Initialize({
+        token: CONFIG.paddleToken,
+        eventCallback: (e) => {
+          if (e.name === 'checkout.completed') { $('#msg').className = 'msg ok'; $('#msg').textContent = 'Payment received. Your first monitoring report is on its way (usually within about an hour).'; setTimeout(() => location.assign(manage), 2500); }
+          if (e.name === 'checkout.closed') { $('#buy').disabled = false; $('#buy').classList.remove('loading'); }
+        },
+      });
+      }
+      Paddle.Checkout.open({ items: [{ priceId: CONFIG.monitorPriceId, quantity: 1 }], customData: { site_token: site.site_token, host: site.host } });
+    };
+    if (window.Paddle) return go();
+    const s = document.createElement('script'); s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'; s.onload = go;
+    s.onerror = () => { $('#msg').className = 'msg bad'; $('#msg').textContent = "Couldn't load the checkout. Please try again."; $('#buy').disabled = false; $('#buy').classList.remove('loading'); };
+    document.head.appendChild(s);
+  };
+}
+start();
+</script>
+</body></html>
