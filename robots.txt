@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /scan.html
+Disallow: /monitor.html
+Disallow: /manage.html
+Sitemap: https://compliancebell.com/sitemap.xml
