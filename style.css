@@ -42,6 +42,7 @@ h3 { margin: 0 0 6px; font-size: 18px; }
 .tr { display: grid; grid-template-columns: 1.1fr 1.2fr 2fr; gap: 18px; padding: 14px 18px; border-top: 1px solid var(--line); font-size: 14.5px; }
 .tr.th { border-top: 0; background: #f1f5f9; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #475569; }
 .tr div:nth-child(2) { color: var(--mut); }
+.tr.th div { color: #475569; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; }
 .card, .plan { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
 .card .n { width: 30px; height: 30px; border-radius: 50%; background: #e0e9ff; color: var(--blue); font-weight: 800; display: grid; place-items: center; margin-bottom: 10px; }
