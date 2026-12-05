@@ -8,6 +8,6 @@ window.CONFIG = {
   paddleToken: '',            // Paddle → Developer tools → Authentication → Client-side token (live_…)
   paddleEnv: 'production',    // or 'sandbox' for tests
   monitorPriceId: '',         // pri_… of the monthly monitoring price
-  monitorPriceLabel: '',      // e.g. '$19 / month per site'
+  monitorPriceLabel: '$19 / month per site',
   monitorPages: 25,
 };
