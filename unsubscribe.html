@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unsubscribe · Compliancebell</title><meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap row"><a class="brand" href="./"><img src="favicon.svg" alt="" width="26" height="26"><span data-brand>Compliancebell</span></a></div></header>
+<main><section><div class="wrap narrow">
+ <div class="status">
+  <h1 style="font-size:30px" id="h">Unsubscribing…</h1>
+  <p class="sub" id="p" style="margin:0"></p>
+ </div>
+ <p class="fine" style="text-align:center"><a href="./">← Compliancebell home</a></p>
+</div></section></main>
+<script src="config.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+document.querySelectorAll('[data-brand]').forEach((e) => { e.textContent = CONFIG.brand; });
+const t = new URLSearchParams(location.search).get('t');
+(async () => {
+  let ok = false;
+  if (t) {
+    try {
+      const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/ss_unsubscribe`, { method: 'POST', headers: { apikey: CONFIG.anonKey, authorization: `Bearer ${CONFIG.anonKey}`, 'content-type': 'application/json' }, body: JSON.stringify({ p_token: t }) });
+      ok = r.ok && (await r.json()) === true;
+    } catch { ok = false; }
+  }
+  if (ok) { $('#h').textContent = "You're unsubscribed"; $('#p').textContent = "We won't send you any more follow-ups about your scans. If you subscribe to monitoring or buy an audit later, you'll still get those reports."; }
+  else { $('#h').textContent = "We couldn't unsubscribe this link"; $('#p').innerHTML = 'Please e-mail <a href="mailto:hello@compliancebell.com?subject=Unsubscribe">hello@compliancebell.com</a> with the subject "Unsubscribe" and we\'ll remove you by hand.'; }
+})();
+</script>
+</body></html>

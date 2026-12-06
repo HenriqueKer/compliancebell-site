@@ -27,6 +27,15 @@ const LABEL = { fail: 'Issue', warn: 'Review', info: 'Info', pass: 'OK' };
 const ORDER = { fail: 0, warn: 1, info: 2, pass: 3 };
 let timer = null;
 const where = (cc) => { if (!cc || cc === 'unknown') return 'our scanner'; if (cc === 'US') return 'the US'; try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(cc); } catch { return cc; } };
+const monitorBtn = (host, dark) => `<a class="btn${dark ? '' : ' ghost'}" href="monitor.html?t=${encodeURIComponent(t)}">Monitor ${esc(host)} every month ($19) →</a>`;
+function offer(s) {
+  if (s.plan === 'audit') return `<p style="margin-top:18px">Fixed some of it? Your audit includes one free re-check within 30 days.</p><p class="actions"><a class="btn" href="recheck.html?t=${encodeURIComponent(t)}">Run my free re-check →</a> ${monitorBtn(s.host, false)}</p>`;
+  if (s.plan === 'recheck' || s.plan === 'monitor') return `<p class="actions" style="margin-top:18px">${monitorBtn(s.host, true)}</p>`;
+  const pages = CONFIG.auditPages ?? 30;
+  return `<div class="plan" style="margin-top:22px"><h2 style="font-size:20px;margin:0 0 6px">Want the whole site checked?</h2>
+    <p style="margin:0 0 12px;color:var(--ink2)">This free scan covered ${s.summary?.pages ?? 3} pages. The full-site audit tests up to ${pages} pages (products, collections, cart, policies…), gives you one fix list in priority order and includes a free re-check after you fix things. <b>$49 once</b>, no subscription.</p>
+    <p class="actions" style="margin:0"><a class="btn" href="audit.html?t=${encodeURIComponent(t)}">Get the full-site audit →</a> ${monitorBtn(s.host, false)}</p></div>`;
+}
 function show(s) {
   const done = s.status === 'done';
   $('#bar').hidden = !['queued', 'running'].includes(s.status);
@@ -53,7 +62,7 @@ function show(s) {
     }
     $('#list').innerHTML = `<div style="margin-top:18px">${head}${rest.map(row).join('')}</div>
       <p class="fine">Automated scan from ${esc(where(s.summary.scannedFrom))} on ${new Date(s.summary.scannedAt).toUTCString()}. Not legal advice or a certification of compliance.</p>
-      <p style="margin-top:18px"><a class="btn" href="monitor.html?t=${encodeURIComponent(t)}">Monitor ${esc(s.host)} every month →</a></p>`;
+      ${offer(s)}`;
   }
   if (['queued', 'running'].includes(s.status)) timer = setTimeout(poll, 4000);
 }

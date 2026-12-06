@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Full-site audit · Compliancebell</title><meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap row"><a class="brand" href="./"><img src="favicon.svg" alt="" width="26" height="26"><span data-brand>Compliancebell</span></a></div></header>
+<main><section><div class="wrap narrow">
+ <div class="status">
+  <h1 style="font-size:30px" id="h">Loading…</h1>
+  <p class="sub" id="p" style="margin:0 0 18px"></p>
+  <div id="offer" hidden>
+   <ul class="ticks">
+    <li>Up to <b data-pages>30</b> pages tested in a real browser: products, collections, cart, policies, contact and more.</li>
+    <li>All 10 accessibility and privacy checks, on every page, plus the automated WCAG 2.2 AA tests.</li>
+    <li>One fix list for the whole site, most important first, with plain-English fixes.</li>
+    <li>The dated PDF report with evidence and its SHA-256 fingerprint.</li>
+    <li><b>One free re-check within 30 days</b>: after you fix things, we rescan and tell you what's fixed and what's still open.</li>
+   </ul>
+   <p class="price" id="price"></p>
+   <button class="btn" id="buy" type="button">Get the full-site audit <span class="spin"></span></button>
+   <p class="msg" id="msg" role="status" aria-live="polite"></p>
+   <p class="fine">One payment, no subscription. The report goes to the e-mail address you used for the free scan, usually within an hour. If your site blocks our scanner or the audit can't be completed, we refund you in full. Payment is handled by Paddle, our merchant of record, which also handles sales tax and VAT.</p>
+  </div>
+ </div>
+ <p class="fine" style="text-align:center"><a href="./">← Back to the free scan</a></p>
+</div></section></main>
+<script src="config.js"></script>
+<script src="hit.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+document.querySelectorAll('[data-brand]').forEach((e) => { e.textContent = CONFIG.brand; });
+document.querySelectorAll('[data-pages]').forEach((e) => { e.textContent = CONFIG.auditPages ?? 30; });
+const t = new URLSearchParams(location.search).get('t');
+const notFound = () => { $('#h').textContent = 'Start with a free scan'; $('#p').innerHTML = 'The full-site audit is bought from your free scan, so we know which site to test and where to send it. <a href="./">Run a free scan</a>, then use the "Get the full-site audit" button in the report e-mail.'; };
+async function start() {
+  if (!t) return notFound();
+  let s;
+  try {
+    const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/ss_scan_status`, { method: 'POST', headers: { apikey: CONFIG.anonKey, authorization: `Bearer ${CONFIG.anonKey}`, 'content-type': 'application/json' }, body: JSON.stringify({ p_token: t }) });
+    s = (await r.json())?.[0];
+  } catch { s = null; }
+  if (!s) return notFound();
+  $('#h').textContent = `Full-site audit of ${s.host}`;
+  if (!(CONFIG.paddleToken && CONFIG.auditPriceId)) { $('#p').textContent = "The full-site audit isn't open yet."; return; }
+  $('#p').textContent = 'Your free scan covered the homepage and 2 inner pages. The audit tests the rest of the site and gives you one fix list.';
+  $('#price').textContent = CONFIG.auditPriceLabel || '';
+  $('#offer').hidden = false;
+  $('#buy').onclick = () => {
+    $('#buy').disabled = true; $('#buy').classList.add('loading');
+    const go = () => {
+      if (!window.__paddleReady) {
+        window.__paddleReady = true;
+        if (CONFIG.paddleEnv === 'sandbox') Paddle.Environment.set('sandbox');
+        Paddle.Initialize({
+          token: CONFIG.paddleToken,
+          eventCallback: (e) => {
+            if (e.name === 'checkout.completed') {
+              $('#offer').querySelector('ul').hidden = true; $('#buy').hidden = true; $('#price').hidden = true;
+              $('#msg').className = 'msg ok';
+              $('#msg').textContent = `Payment received. We're starting the audit of ${s.host}; the report will arrive at the e-mail address you used for the free scan, usually within an hour.`;
+            }
+            if (e.name === 'checkout.closed') { $('#buy').disabled = false; $('#buy').classList.remove('loading'); }
+          },
+        });
+      }
+      Paddle.Checkout.open({ items: [{ priceId: CONFIG.auditPriceId, quantity: 1 }], customData: { audit_scan_token: t, host: s.host } });
+    };
+    if (window.Paddle) return go();
+    const sc = document.createElement('script'); sc.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'; sc.onload = go;
+    sc.onerror = () => { $('#msg').className = 'msg bad'; $('#msg').textContent = "Couldn't load the checkout. Please try again."; $('#buy').disabled = false; $('#buy').classList.remove('loading'); };
+    document.head.appendChild(sc);
+  };
+}
+start();
+</script>
+</body></html>

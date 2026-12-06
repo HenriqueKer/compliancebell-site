@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free re-check · Compliancebell</title><meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap row"><a class="brand" href="./"><img src="favicon.svg" alt="" width="26" height="26"><span data-brand>Compliancebell</span></a></div></header>
+<main><section><div class="wrap narrow">
+ <div class="status">
+  <h1 style="font-size:30px" id="h">Your free re-check</h1>
+  <p class="sub" id="p" style="margin:0 0 18px">Your full-site audit includes one re-check within 30 days. We rescan the same site and e-mail you what's fixed and what's still open. Run it once you've made your fixes.</p>
+  <button class="btn" id="go" type="button">Run my re-check now <span class="spin"></span></button>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ </div>
+ <p class="fine" style="text-align:center"><a href="./">← Compliancebell home</a></p>
+</div></section></main>
+<script src="config.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+document.querySelectorAll('[data-brand]').forEach((e) => { e.textContent = CONFIG.brand; });
+const t = new URLSearchParams(location.search).get('t');
+const WHY = {
+  'not found': "We couldn't find that audit. Use the button in your audit e-mail.",
+  'not ready': "Your audit hasn't finished yet. The re-check opens once you've received the audit report.",
+  expired: 'The re-check had to be used within 30 days of the audit, and that window has closed. You can still run a free scan, or reply to your audit e-mail.',
+};
+if (!t) { $('#go').hidden = true; $('#msg').className = 'msg bad'; $('#msg').textContent = WHY['not found']; }
+$('#go').onclick = async () => {
+  $('#go').disabled = true; $('#go').classList.add('loading');
+  try {
+    const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/ss_audit_recheck`, { method: 'POST', headers: { apikey: CONFIG.anonKey, authorization: `Bearer ${CONFIG.anonKey}`, 'content-type': 'application/json' }, body: JSON.stringify({ p_token: t }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j?.message || 'error');
+    location.assign(`scan.html?t=${encodeURIComponent(j)}`);
+  } catch (e) {
+    $('#msg').className = 'msg bad';
+    $('#msg').textContent = WHY[e.message] || 'Something went wrong. Please try again, or reply to your audit e-mail.';
+    $('#go').disabled = false; $('#go').classList.remove('loading');
+  }
+};
+</script>
+</body></html>
