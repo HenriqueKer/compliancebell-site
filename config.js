@@ -7,7 +7,7 @@ window.CONFIG = {
   // monitor.html shows "not open yet" instead of a checkout.
   paddleToken: '',            // Paddle → Developer tools → Authentication → Client-side token (live_…)
   paddleEnv: 'production',    // or 'sandbox' for tests
-  monitorPriceId: '',         // pri_… of the monthly monitoring price
+  monitorPriceId: 'pri_01m94df7njmvmktw2yf1sk8p0t',         // pri_… of the monthly monitoring price
   monitorPriceLabel: '$19 / month per site',
   monitorPages: 25,
 };
