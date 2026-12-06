@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment · Compliancebell</title><meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Paddle "default payment link": Paddle sends customers here with ?_ptxn=… (e.g. to update a card);
+     Paddle.js opens the checkout for that transaction by itself. -->
+<header class="top"><div class="wrap row"><a class="brand" href="./"><img src="favicon.svg" alt="" width="26" height="26"><span data-brand>Compliancebell</span></a></div></header>
+<main><section><div class="wrap narrow"><div class="status">
+ <h1 style="font-size:30px" id="h">Opening secure checkout…</h1>
+ <p class="sub" id="p">If nothing opens, use the link in your e-mail again or write to <a href="mailto:hello@compliancebell.com">hello@compliancebell.com</a>.</p>
+</div></div></section></main>
+<footer><div class="wrap row"><span><span data-brand>Compliancebell</span> · automated website testing. Not a law firm.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="accessibility.html">Accessibility</a></span></div></footer>
+<script src="config.js"></script>
+<script>
+document.querySelectorAll('[data-brand]').forEach((e) => { e.textContent = CONFIG.brand; });
+if (!new URLSearchParams(location.search).get('_ptxn')) {
+  document.getElementById('h').textContent = 'Nothing to pay here';
+  document.getElementById('p').innerHTML = 'To start monthly monitoring, <a href="./#scan">run a free scan</a> and use the link in your report e-mail.';
+} else {
+  const s = document.createElement('script');
+  s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+  s.onload = () => {
+    if (CONFIG.paddleEnv === 'sandbox') Paddle.Environment.set('sandbox');
+    Paddle.Initialize({ token: CONFIG.paddleToken, eventCallback: (e) => {
+      if (e.name === 'checkout.completed') { document.getElementById('h').textContent = 'Thank you, payment received'; document.getElementById('p').textContent = 'You can close this page.'; }
+    } });
+  };
+  document.head.appendChild(s);
+}
+</script>
+</body></html>
