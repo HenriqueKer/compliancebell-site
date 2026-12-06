@@ -32,6 +32,8 @@ h3 { margin: 0 0 6px; font-size: 18px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 700; padding: 14px 20px; border-radius: 10px; border: 0; background: var(--blue); color: #fff; cursor: pointer; text-decoration: none; }
 .btn:hover { background: var(--blue2); }
 .btn.ghost { background: #fff; color: var(--ink); border: 1px solid #cbd5e1; }
+.btn.ghost:hover { background: #f1f5f9; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .btn:disabled { opacity: .7; cursor: default; }
 .spin { display: none; width: 15px; height: 15px; border: 2px solid #fff6; border-top-color: #fff; border-radius: 50%; animation: s .8s linear infinite; }
 .loading .spin { display: inline-block; }
@@ -47,7 +49,7 @@ h3 { margin: 0 0 6px; font-size: 18px; }
 .card, .plan { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
 .card .n { width: 30px; height: 30px; border-radius: 50%; background: #e0e9ff; color: var(--blue); font-weight: 800; display: grid; place-items: center; margin-bottom: 10px; }
 .card p { color: var(--ink2); margin: 0; font-size: 15px; }
-.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 360px)); gap: 18px; margin-top: 24px; }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 330px)); gap: 18px; margin-top: 24px; }
 .plan.hot { border-color: var(--blue); box-shadow: 0 10px 30px -14px #2557d655; }
 .price { font-size: 30px; font-weight: 800; margin: 4px 0 10px; letter-spacing: -.02em; }
 .plan ul { padding-left: 18px; margin: 0 0 16px; color: var(--ink2); }

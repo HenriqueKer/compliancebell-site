@@ -10,4 +10,8 @@ window.CONFIG = {
   monitorPriceId: 'pri_01m94df7njmvmktw2yf1sk8p0t',         // pri_… of the monthly monitoring price
   monitorPriceLabel: '$19 / month per site',
   monitorPages: 25,
+  // One-time full-site audit (Paddle.js overlay, one-time price). Empty auditPriceId = audit.html says "not open yet".
+  auditPriceId: 'pri_01m96n1th36zrcv0xxy294psrf',
+  auditPriceLabel: '$49, one-time payment',
+  auditPages: 30,
 };
