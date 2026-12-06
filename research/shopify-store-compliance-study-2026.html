@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>We tested 461 popular Shopify stores for accessibility and privacy (December 2026) · Compliancebell</title>
+<meta name="description" content="88% had serious WCAG accessibility failures on the homepage, 82% loaded ad trackers before any consent choice, and 72% of those still set advertising cookies with Global Privacy Control on. Methodology and full numbers.">
+<link rel="canonical" href="https://compliancebell.com/research/shopify-store-compliance-study-2026.html">
+<meta property="og:title" content="We tested 461 popular Shopify stores for accessibility and privacy"><meta property="og:description" content="88% had serious WCAG accessibility failures on the homepage, 82% loaded ad trackers before any consent choice, and 72% of those still set advertising cookies with Global Privacy Control on. Methodology and full numbers."><meta property="og:type" content="article"><meta property="og:url" content="https://compliancebell.com/research/shopify-store-compliance-study-2026.html">
+<meta name="theme-color" content="#0c1222">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.guide h2 { font-size: 24px; margin: 36px 0 10px; } .guide p, .guide li { color: var(--ink2); font-size: 17px; } .guide li { margin: 6px 0; }
+.guide code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f5f9; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 26px 0; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
+.stat b { display: block; font-size: 38px; line-height: 1.1; } .stat span { color: var(--ink2); font-size: 15px; }
+.b { display: grid; grid-template-columns: minmax(150px, 2fr) 3fr 54px; gap: 12px; align-items: center; margin: 9px 0; font-size: 15px; }
+.bt { background: #e2e8f0; border-radius: 6px; height: 14px; overflow: hidden; } .bt i { display: block; height: 100%; background: #1d4ed8; border-radius: 6px; } .bn { font-weight: 700; text-align: right; }
+.cta { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; margin: 40px 0 8px; } .cta h2 { margin-top: 0; }
+@media (max-width: 560px) { .b { grid-template-columns: 1fr 54px; } .bt { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"We tested 461 popular Shopify stores for accessibility and privacy","description":"88% had serious WCAG accessibility failures on the homepage, 82% loaded ad trackers before any consent choice, and 72% of those still set advertising cookies with Global Privacy Control on. Methodology and full numbers.","datePublished":"2026-12-06","dateModified":"2026-12-06","mainEntityOfPage":"https://compliancebell.com/research/shopify-store-compliance-study-2026.html","author":{"@type":"Organization","name":"Compliancebell","url":"https://compliancebell.com"},"publisher":{"@type":"Organization","name":"Compliancebell","url":"https://compliancebell.com"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26"><span data-brand>Compliancebell</span></a>
+ <nav><a href="../#checks">What we check</a><a href="../#pricing">Pricing</a><a href="../tools/">Free tools</a><a href="../guides/">Guides</a></nav>
+</div></header>
+<main><section><div class="wrap narrow guide">
+ <p class="kicker">Research · December 2026</p>
+ <h1 style="font-size:clamp(30px,4.4vw,42px)">We tested 461 popular Shopify stores for accessibility and privacy</h1>
+ <p class="lead">We opened the homepages of 461 of the most-visited Shopify stores in a real browser from the US and ran automated accessibility (axe-core, WCAG 2.2 AA) and privacy checks: the kind of public, reproducible evidence that ADA demand letters and privacy complaints are often built on. Most stores had at least one finding anyone could screenshot.</p>
+ <div class="stats">
+  <div class="stat"><b>88%</b><span>had a critical or serious WCAG accessibility failure on the homepage</span></div>
+  <div class="stat"><b>28%</b><span>had images without alt text</span></div>
+  <div class="stat"><b>82%</b><span>loaded advertising trackers before any consent choice</span></div>
+  <div class="stat"><b>72%</b><span>of those still set advertising cookies when the browser sent Global Privacy Control</span></div>
+ </div>
+
+ <h2>Accessibility</h2>
+ <p>We ran axe-core with the WCAG 2.2 AA rules on each homepage after scrolling it to load lazy content. 89% of stores had at least one automatically detectable failure, and the median store failed 3 different rules. Automated tests find only part of WCAG, so the real numbers are higher.</p>
+ <p><b>Most common failures</b> (share of stores):</p>
+ <div class="b"><div class="bl">Text with too little colour contrast <span class="fine">(color-contrast)</span></div><div class="bt"><i style="width:55.5%"></i></div><div class="bn">56%</div></div>
+ <div class="b"><div class="bl">Links with no accessible name <span class="fine">(link-name)</span></div><div class="bt"><i style="width:44.5%"></i></div><div class="bn">45%</div></div>
+ <div class="b"><div class="bl">Visible label differs from the accessible name <span class="fine">(label-content-name-mismatch)</span></div><div class="bt"><i style="width:39.5%"></i></div><div class="bn">40%</div></div>
+ <div class="b"><div class="bl">Tap targets too small or too close <span class="fine">(target-size)</span></div><div class="bt"><i style="width:35.4%"></i></div><div class="bn">35%</div></div>
+ <div class="b"><div class="bl">Images without alt text <span class="fine">(image-alt)</span></div><div class="bt"><i style="width:28.2%"></i></div><div class="bn">28%</div></div>
+ <div class="b"><div class="bl">Buttons with no accessible name <span class="fine">(button-name)</span></div><div class="bt"><i style="width:15.6%"></i></div><div class="bn">16%</div></div>
+ <div class="b"><div class="bl">Controls nested inside other controls <span class="fine">(nested-interactive)</span></div><div class="bt"><i style="width:12.8%"></i></div><div class="bn">13%</div></div>
+ <div class="b"><div class="bl">Zoom disabled on mobile <span class="fine">(meta-viewport)</span></div><div class="bt"><i style="width:11.1%"></i></div><div class="bn">11%</div></div>
+ <p>6% of stores had an accessibility overlay widget installed, and 40% linked an accessibility statement. Overlays don't fix the underlying code; the FTC fined accessiBe $1 million in 2025 over claims that its widget made sites compliant (<a href="../guides/accessibility-overlay-lawsuits.html">more on overlays</a>).</p>
+
+ <h2>Privacy</h2>
+ <p>We loaded each homepage without clicking anything and recorded every request and cookie. 93% of stores loaded at least one advertising or analytics tracker before the visitor made any consent choice, and 82% loaded advertising trackers. 58% had a recognisable consent tool installed.</p>
+ <p><b>Trackers that loaded before consent</b> (share of stores):</p>
+ <div class="b"><div class="bl">Google Analytics</div><div class="bt"><i style="width:79.4%"></i></div><div class="bn">79%</div></div>
+ <div class="b"><div class="bl">Google Ads</div><div class="bt"><i style="width:72.9%"></i></div><div class="bn">73%</div></div>
+ <div class="b"><div class="bl">Meta Pixel</div><div class="bt"><i style="width:56.4%"></i></div><div class="bn">56%</div></div>
+ <div class="b"><div class="bl">Klaviyo</div><div class="bt"><i style="width:44.7%"></i></div><div class="bn">45%</div></div>
+ <div class="b"><div class="bl">Microsoft Clarity</div><div class="bt"><i style="width:37.7%"></i></div><div class="bn">38%</div></div>
+ <div class="b"><div class="bl">TikTok Pixel</div><div class="bt"><i style="width:28.9%"></i></div><div class="bn">29%</div></div>
+ <div class="b"><div class="bl">Microsoft Ads</div><div class="bt"><i style="width:26.5%"></i></div><div class="bn">27%</div></div>
+ <div class="b"><div class="bl">Pinterest Tag</div><div class="bt"><i style="width:20.8%"></i></div><div class="bn">21%</div></div>
+ <p>For US visitors, consent before tracking is not generally required, but opting out is. California and about a dozen other states require stores that “sell” or “share” data through ad pixels to honour the <a href="../guides/global-privacy-control-check.html">Global Privacy Control</a> signal. We loaded every homepage a second time with GPC on. Of the 378 stores that loaded ad trackers, <b>271 (72%)</b> still wrote advertising cookies such as <code>_fbp</code> (Meta), <code>_gcl_au</code> (Google Ads) or <code>_ttp</code> (TikTok), and 61% of the stores with non-Google ad pixels (Meta, Microsoft, TikTok, Pinterest, Snap…) still loaded at least one of them. We counted Google's cookieless consent-mode pings as compliant.</p>
+ <p>The gap is not about awareness: 76% of stores publish a <code>/.well-known/gpc.json</code> file telling browsers they support GPC, yet 63% of those still set ad cookies with the signal on. Shopify's built-in privacy settings can honour the signal, but pixels added through the theme, tag managers or marketing apps often don't ask. 70% of the stores with ad trackers also had no visible “Do Not Sell or Share” or “Your Privacy Choices” link on the homepage.</p>
+ <p>For EU and UK visitors, ad and analytics trackers need consent before they load. Many consent tools only block trackers for European visitors, so a scan from the US overstates what Europeans see; treat the before-consent numbers as an upper bound for EU visitors.</p>
+
+ <h2>Methodology</h2>
+ <ul>
+  <li><b>Sample:</b> we took the <a href="https://tranco-list.eu/">Tranco</a> list of the most popular websites and kept the domains whose DNS points to Shopify's storefront servers (23.227.38.0/24), in rank order. 600 stores were attempted; 5 blocked automated browsers and 134 didn't finish loading, leaving <b>461</b>. Stores from every country are included.</li>
+  <li><b>Test:</b> one homepage per store, opened in headless Chrome from a US data centre with a normal desktop user agent and an English locale, on 2026-12-06. Trackers were recorded for about 4 seconds after the page loaded, before any scrolling or clicks. A second, fresh visit sent the GPC signal (<code>Sec-GPC: 1</code> header and <code>navigator.globalPrivacyControl</code>); we counted a store as not honouring it when advertising cookies were still set on that visit.</li>
+  <li><b>Accessibility:</b> axe-core with the WCAG 2.0, 2.1 and 2.2 A/AA rule tags, homepage only. Inner pages (product, cart, checkout) were not tested and often have more problems.</li>
+  <li><b>Limits:</b> automated tests find only part of WCAG, can't judge alt-text quality, and a single visit can miss trackers that load later or after scrolling. Results describe what our browser saw on one day; they are not legal conclusions about any store.</li>
+  <li>We don't publish results for individual stores.</li>
+ </ul>
+
+ <div class="cta" id="check">
+  <h2>How does your store compare?</h2>
+  <p>Run the same tests on your own site: homepage plus 2 inner pages, a dated PDF with the evidence, free and without an account.</p>
+  <form id="scan" class="scanform" novalidate>
+   <input id="url" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" aria-label="Website address" required>
+   <input id="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="E-mail for the report" required>
+   <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span>Scan my site free</button>
+  </form>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ </div>
+ <p class="fine">You may quote these figures with a link to this page. Questions about the data: <a href="mailto:hello@compliancebell.com">hello@compliancebell.com</a>.</p>
+</div></section></main>
+<footer><div class="wrap row">
+ <span><span data-brand>Compliancebell</span> is an automated testing tool, not a law firm. Nothing here is legal advice.</span>
+ <span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../accessibility.html">Accessibility</a> · <a href="../tools/">Free tools</a> · <a href="../guides/">Guides</a></span>
+</div></footer>
+<script src="../config.js"></script>
+<script src="../hit.js"></script>
+<script src="../scanform.js"></script>
+</body></html>
