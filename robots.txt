@@ -3,4 +3,5 @@ Allow: /
 Disallow: /scan.html
 Disallow: /monitor.html
 Disallow: /manage.html
+Disallow: /pay.html
 Sitemap: https://compliancebell.com/sitemap.xml

@@ -5,9 +5,9 @@ window.CONFIG = {
   anonKey: 'sb_publishable_IrfVZkW2aebndhx3cGnToQ_CpJ4nKoi',
   // Monthly monitoring checkout (Paddle.js overlay). Leave paddleToken or monitorPriceId empty and
   // monitor.html shows "not open yet" instead of a checkout.
-  paddleToken: '',            // Paddle → Developer tools → Authentication → Client-side token (live_…)
+  paddleToken: 'live_52fbdf4dd75f112fa917d8d9d04',            // Paddle → Developer tools → Authentication → Client-side token (live_…)
   paddleEnv: 'production',    // or 'sandbox' for tests
-  monitorPriceId: '',         // pri_… of the monthly monitoring price
+  monitorPriceId: 'pri_01m94df7njmvmktw2yf1sk8p0t',         // pri_… of the monthly monitoring price
   monitorPriceLabel: '$19 / month per site',
   monitorPages: 25,
 };
