@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Privacy Control (GPC): how to check your website honours it · Compliancebell</title>
+<meta name="description" content="California and about a dozen US states require businesses to treat the Global Privacy Control browser signal as an opt-out of selling or sharing data. How to test your site.">
+<link rel="canonical" href="https://compliancebell.com/guides/global-privacy-control-check.html">
+<meta property="og:title" content="Global Privacy Control (GPC): how to check your website honours it"><meta property="og:description" content="California and about a dozen US states require businesses to treat the Global Privacy Control browser signal as an opt-out of selling or sharing data. How to test your site."><meta property="og:type" content="article"><meta property="og:url" content="https://compliancebell.com/guides/global-privacy-control-check.html">
+<meta name="theme-color" content="#0c1222">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.guide h2 { font-size: 24px; margin: 34px 0 10px; } .guide p, .guide li { color: var(--ink2); font-size: 17px; } .guide li { margin: 6px 0; }
+.guide kbd, .guide code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f5f9; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+.crumb { font-size: 14px; color: var(--mut); margin: 0 0 18px; } .crumb a { color: var(--mut); }
+.cta { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; margin: 40px 0 8px; }
+.cta h2 { margin-top: 0; } .gl { list-style: none; padding: 0; } .gl li { margin: 0 0 16px; } .gl a { font-weight: 700; font-size: 18px; }
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Global Privacy Control (GPC): how to check that your website honours it","description":"California and about a dozen US states require businesses to treat the Global Privacy Control browser signal as an opt-out of selling or sharing data. How to test your site.","dateModified":"2026-12-06","mainEntityOfPage":"https://compliancebell.com/guides/global-privacy-control-check.html","publisher":{"@type":"Organization","name":"Compliancebell","url":"https://compliancebell.com"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does GPC apply to small businesses?","acceptedAnswer":{"@type":"Answer","text":"The CCPA applies to for-profit businesses above certain thresholds (for example annual revenue above about $26.6 million, or buying, selling or sharing data of 100,000 or more consumers). Other state laws have their own thresholds. Many smaller sites honour GPC anyway because their ad and consent tools make it easy."}},{"@type":"Question","name":"Is honouring GPC the same as the “Do Not Sell” link?","acceptedAnswer":{"@type":"Answer","text":"They work together: the link is the manual opt-out, GPC is the automatic one. See our guide to the “Do Not Sell or Share” link."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26"><span data-brand>Compliancebell</span></a>
+ <nav><a href="../#checks">What we check</a><a href="../#pricing">Pricing</a><a href="./">Guides</a></nav>
+</div></header>
+<main><section><div class="wrap narrow guide">
+ <p class="crumb"><a href="./">Guides</a> › US privacy · CCPA/CPRA and state laws</p>
+ <p class="kicker">US privacy · CCPA/CPRA and state laws</p>
+ <h1 style="font-size:clamp(30px,4.4vw,42px)">Global Privacy Control (GPC): how to check that your website honours it</h1>
+ <p class="fine" style="margin:0 0 22px">Updated 2026-12-06 · Plain-language summary, not legal advice.</p>
+ <p>Global Privacy Control (GPC) is a signal that browsers and extensions send with every request (<code>Sec-GPC: 1</code>). Under the California privacy rules (CCPA/CPRA regulations, §7025) and similar laws in other states, including Colorado, Connecticut, Texas, Oregon, Montana and New Jersey, a business that sells or shares personal data must treat that signal as a valid opt-out.</p>
+<p>In practice, “sharing” includes the ad pixels and tags most online shops run. California regulators have already fined companies for ignoring GPC, starting with a $1.2 million settlement with Sephora in 2022.</p>
+ <p><a class="btn" href="#check">Check my site free</a></p>
+ <h2>What “honouring GPC” means</h2>
+ <p>When a visitor arrives with GPC on, you must stop selling or sharing their personal information, as if they had clicked “Do Not Sell or Share”. For most sites that means: advertising pixels that share data with ad networks (Meta, TikTok, Google Ads, and similar) should not fire, or should fire in a restricted mode, for that visitor.</p>
+ <h2>How to test it yourself</h2>
+ <ol>
+<li>Install a browser that sends GPC by default (Brave, DuckDuckGo) or a GPC extension for Chrome or Firefox.</li>
+<li>Open your site in a private window, with GPC on, and open DevTools → Network.</li>
+<li>Filter requests for your ad vendors (for example <code>facebook</code>, <code>tiktok</code>, <code>doubleclick</code>).</li>
+<li>Repeat with GPC off and compare. If the same ad requests fire both times, your site is probably not honouring GPC.</li>
+</ol>
+ <h2>How to fix it</h2>
+ <p>Most consent platforms (OneTrust, Cookiebot, Osano, Termly and others) have a setting to honour GPC. Shopify’s customer privacy settings can also respond to it. After switching it on, test again: tags added directly in the theme or through Google Tag Manager often bypass the consent tool.</p>
+ <h2>What our scan checks</h2>
+ <p>We visit your homepage twice from the US: once normally and once with GPC switched on. The report lists which advertising and analytics requests still fire with GPC, by vendor, as evidence.</p>
+ <h2>Questions</h2>
+ <details><summary>Does GPC apply to small businesses?</summary><p>The CCPA applies to for-profit businesses above certain thresholds (for example annual revenue above about $26.6 million, or buying, selling or sharing data of 100,000 or more consumers). Other state laws have their own thresholds. Many smaller sites honour GPC anyway because their ad and consent tools make it easy.</p></details>
+ <details><summary>Is honouring GPC the same as the “Do Not Sell” link?</summary><p>They work together: the link is the manual opt-out, GPC is the automatic one. See our guide to the “Do Not Sell or Share” link.</p></details>
+ <div class="cta" id="check">
+ <h2>Check your site in a few minutes</h2>
+ <p>We open your site in a real browser from the US and run 10 automated checks: WCAG accessibility, trackers before consent, Global Privacy Control, the EU withdrawal button, auto-renewal disclosures and more. You get a dated PDF with the evidence.</p>
+ <form id="scan" class="scanform" novalidate>
+  <input id="url" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" aria-label="Website address" required>
+  <input id="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="E-mail for the report" required>
+  <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span>Scan my site free</button>
+ </form>
+ <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ <p class="fine">Free · no account · homepage plus 2 inner pages · report in your inbox in a few minutes</p>
+</div>
+ <h2>Related guides</h2>
+ <ul><li><a href="do-not-sell-or-share-link.html">“Do Not Sell or Share My Personal Information” link: who needs it</a></li><li><a href="cookies-before-consent.html">Are trackers loading before cookie consent? How to check your site</a></li></ul>
+</div></section></main>
+<footer><div class="wrap row">
+ <span><span data-brand>Compliancebell</span> is an automated testing tool, not a law firm. Nothing here is legal advice.</span>
+ <span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../accessibility.html">Accessibility</a> · <a href="./">Guides</a></span>
+</div></footer>
+<script src="../config.js"></script>
+<script src="../scanform.js"></script>
+</body></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADA website compliance check: what an automated test can find · Compliancebell</title>
+<meta name="description" content="How to check your website for the accessibility problems most often cited in ADA demand letters, what automated WCAG tests catch, and what they miss.">
+<link rel="canonical" href="https://compliancebell.com/guides/ada-website-compliance-check.html">
+<meta property="og:title" content="ADA website compliance check: what an automated test can find"><meta property="og:description" content="How to check your website for the accessibility problems most often cited in ADA demand letters, what automated WCAG tests catch, and what they miss."><meta property="og:type" content="article"><meta property="og:url" content="https://compliancebell.com/guides/ada-website-compliance-check.html">
+<meta name="theme-color" content="#0c1222">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.guide h2 { font-size: 24px; margin: 34px 0 10px; } .guide p, .guide li { color: var(--ink2); font-size: 17px; } .guide li { margin: 6px 0; }
+.guide kbd, .guide code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f5f9; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+.crumb { font-size: 14px; color: var(--mut); margin: 0 0 18px; } .crumb a { color: var(--mut); }
+.cta { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; margin: 40px 0 8px; }
+.cta h2 { margin-top: 0; } .gl { list-style: none; padding: 0; } .gl li { margin: 0 0 16px; } .gl a { font-weight: 700; font-size: 18px; }
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"ADA website compliance check: what an automated test can (and can’t) find","description":"How to check your website for the accessibility problems most often cited in ADA demand letters, what automated WCAG tests catch, and what they miss.","dateModified":"2026-12-06","mainEntityOfPage":"https://compliancebell.com/guides/ada-website-compliance-check.html","publisher":{"@type":"Organization","name":"Compliancebell","url":"https://compliancebell.com"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there an official ADA certification for websites?","acceptedAnswer":{"@type":"Answer","text":"No. There is no government certification. Be careful with badges or widgets that promise “ADA compliance”: the FTC has acted against that kind of claim."}},{"@type":"Question","name":"Do small businesses get sued?","acceptedAnswer":{"@type":"Answer","text":"Yes. Most website accessibility lawsuits target small and mid-sized online businesses, often on platforms like Shopify, WooCommerce and Wix, because their templates share the same problems."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26"><span data-brand>Compliancebell</span></a>
+ <nav><a href="../#checks">What we check</a><a href="../#pricing">Pricing</a><a href="./">Guides</a></nav>
+</div></header>
+<main><section><div class="wrap narrow guide">
+ <p class="crumb"><a href="./">Guides</a> › Accessibility · ADA Title III</p>
+ <p class="kicker">Accessibility · ADA Title III</p>
+ <h1 style="font-size:clamp(30px,4.4vw,42px)">ADA website compliance check: what an automated test can (and can’t) find</h1>
+ <p class="fine" style="margin:0 0 22px">Updated 2026-12-06 · Plain-language summary, not legal advice.</p>
+ <p>Thousands of US businesses receive ADA website lawsuits or demand letters every year, and most of them are small online shops. Almost every complaint cites failures of the Web Content Accessibility Guidelines (WCAG) that anyone can find with a free automated test: images without alt text, buttons and form fields without labels, and text with too little contrast.</p>
+<p>This guide explains what the ADA expects from a website, how to run a check yourself, and where automated testing stops.</p>
+ <p><a class="btn" href="#check">Check my site free</a></p>
+ <h2>Does the ADA apply to my website?</h2>
+ <p>Title III of the Americans with Disabilities Act covers “places of public accommodation”. US courts and the Department of Justice have treated the websites of businesses that serve the public, especially online stores, as covered. The law itself does not name a technical standard, but complaints and settlements almost always use <strong>WCAG 2.1 or 2.2, level AA</strong> as the yardstick.</p>
+ <h2>The problems that show up in most complaints</h2>
+ <ul>
+<li><strong>Images without alt text</strong>, especially product photos and linked logos. A screen reader announces “image” or the file name.</li>
+<li><strong>Buttons and links with no accessible name</strong>: icon-only cart, search, menu and close buttons.</li>
+<li><strong>Form fields without labels</strong>: newsletter, search and checkout fields that rely on placeholder text.</li>
+<li><strong>Low colour contrast</strong>: light grey text, text on photos, pale buttons. WCAG AA asks for 4.5:1 for normal text.</li>
+<li><strong>Keyboard traps</strong>: pop-ups, carousels and menus that cannot be reached or closed without a mouse.</li>
+<li><strong>Missing page language and headings</strong>, which make screen-reader navigation hard.</li>
+</ul>
+ <h2>How to check it yourself in 10 minutes</h2>
+ <ol>
+<li>Open your homepage, a product page and your cart or contact page.</li>
+<li>Unplug the mouse and use only <kbd>Tab</kbd>, <kbd>Shift</kbd>+<kbd>Tab</kbd> and <kbd>Enter</kbd>. Can you see where the focus is? Can you add a product to the cart and close every pop-up?</li>
+<li>Run an automated checker such as axe DevTools or Lighthouse (Chrome DevTools → Lighthouse → Accessibility) on each page.</li>
+<li>Fix everything marked “critical” or “serious” first: these are the items lawyers screenshot.</li>
+</ol>
+ <h2>What automated tests miss</h2>
+ <p>Automated tools reliably find only part of WCAG: often quoted as roughly a third of all issues. They cannot judge whether alt text is meaningful, whether a video has accurate captions, or whether a checkout flow makes sense with a screen reader. A clean automated result lowers your risk; it is not proof of compliance. For a full picture, add a manual audit with assistive-technology users.</p>
+ <h2>What our scan checks</h2>
+ <p>Our scanner opens your homepage and inner pages (product, cart, contact) in a real Chrome browser and runs axe-core with the WCAG 2.2 AA rules. The PDF report lists each failing rule, how many elements are affected, an example of the HTML, and a suggested fix. It also checks whether you link an accessibility statement and whether an overlay widget is installed (<a href="accessibility-overlay-lawsuits.html">why that matters</a>).</p>
+ <h2>Questions</h2>
+ <details><summary>Is there an official ADA certification for websites?</summary><p>No. There is no government certification. Be careful with badges or widgets that promise “ADA compliance”: the FTC has acted against that kind of claim.</p></details>
+ <details><summary>Do small businesses get sued?</summary><p>Yes. Most website accessibility lawsuits target small and mid-sized online businesses, often on platforms like Shopify, WooCommerce and Wix, because their templates share the same problems.</p></details>
+ <div class="cta" id="check">
+ <h2>Check your site in a few minutes</h2>
+ <p>We open your site in a real browser from the US and run 10 automated checks: WCAG accessibility, trackers before consent, Global Privacy Control, the EU withdrawal button, auto-renewal disclosures and more. You get a dated PDF with the evidence.</p>
+ <form id="scan" class="scanform" novalidate>
+  <input id="url" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" aria-label="Website address" required>
+  <input id="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="E-mail for the report" required>
+  <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span>Scan my site free</button>
+ </form>
+ <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ <p class="fine">Free · no account · homepage plus 2 inner pages · report in your inbox in a few minutes</p>
+</div>
+ <h2>Related guides</h2>
+ <ul><li><a href="accessibility-overlay-lawsuits.html">Accessibility overlays and ADA lawsuits: why widgets don’t remove the risk</a></li><li><a href="european-accessibility-act-online-shops.html">European Accessibility Act for online shops: what applies since June 2025</a></li></ul>
+</div></section></main>
+<footer><div class="wrap row">
+ <span><span data-brand>Compliancebell</span> is an automated testing tool, not a law firm. Nothing here is legal advice.</span>
+ <span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../accessibility.html">Accessibility</a> · <a href="./">Guides</a></span>
+</div></footer>
+<script src="../config.js"></script>
+<script src="../scanform.js"></script>
+</body></html>

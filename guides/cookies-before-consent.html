@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Are trackers loading before cookie consent? How to check your site · Compliancebell</title>
+<meta name="description" content="In the EU and UK, analytics and ad cookies may only load after consent. Many sites with a cookie banner still fire pixels before any click. How to test it and fix it.">
+<link rel="canonical" href="https://compliancebell.com/guides/cookies-before-consent.html">
+<meta property="og:title" content="Are trackers loading before cookie consent? How to check your site"><meta property="og:description" content="In the EU and UK, analytics and ad cookies may only load after consent. Many sites with a cookie banner still fire pixels before any click. How to test it and fix it."><meta property="og:type" content="article"><meta property="og:url" content="https://compliancebell.com/guides/cookies-before-consent.html">
+<meta name="theme-color" content="#0c1222">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.guide h2 { font-size: 24px; margin: 34px 0 10px; } .guide p, .guide li { color: var(--ink2); font-size: 17px; } .guide li { margin: 6px 0; }
+.guide kbd, .guide code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f5f9; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+.crumb { font-size: 14px; color: var(--mut); margin: 0 0 18px; } .crumb a { color: var(--mut); }
+.cta { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; margin: 40px 0 8px; }
+.cta h2 { margin-top: 0; } .gl { list-style: none; padding: 0; } .gl li { margin: 0 0 16px; } .gl a { font-weight: 700; font-size: 18px; }
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Are trackers loading before cookie consent? How to check your site","description":"In the EU and UK, analytics and ad cookies may only load after consent. Many sites with a cookie banner still fire pixels before any click. How to test it and fix it.","dateModified":"2026-12-06","mainEntityOfPage":"https://compliancebell.com/guides/cookies-before-consent.html","publisher":{"@type":"Organization","name":"Compliancebell","url":"https://compliancebell.com"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this apply to US websites?","acceptedAnswer":{"@type":"Answer","text":"It applies when you target or monitor visitors in the EU or UK. A US shop that sells to European customers should treat those visitors under EU rules."}},{"@type":"Question","name":"Is Google Consent Mode enough?","acceptedAnswer":{"@type":"Answer","text":"Consent Mode changes how Google tags behave without consent, but tags still load. Whether that is acceptable depends on the mode and your setup; other vendors’ pixels need their own blocking."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26"><span data-brand>Compliancebell</span></a>
+ <nav><a href="../#checks">What we check</a><a href="../#pricing">Pricing</a><a href="./">Guides</a></nav>
+</div></header>
+<main><section><div class="wrap narrow guide">
+ <p class="crumb"><a href="./">Guides</a> › EU privacy · ePrivacy Art. 5(3) · GDPR</p>
+ <p class="kicker">EU privacy · ePrivacy Art. 5(3) · GDPR</p>
+ <h1 style="font-size:clamp(30px,4.4vw,42px)">Are trackers loading before cookie consent? How to check your site</h1>
+ <p class="fine" style="margin:0 0 22px">Updated 2026-12-06 · Plain-language summary, not legal advice.</p>
+ <p>Under the EU ePrivacy rules (Article 5(3)) and the GDPR, a website may only store or read non-essential cookies, and load the trackers that use them, after the visitor has given consent. Showing a cookie banner is not enough if your analytics and advertising tags already ran before the visitor clicked anything.</p>
+<p>This is one of the most common findings in regulator investigations and in privacy complaints, and it is easy to test.</p>
+ <p><a class="btn" href="#check">Check my site free</a></p>
+ <h2>What counts as “before consent”</h2>
+ <p>Everything that happens between the page loading and the visitor clicking “Accept”. If requests to Google Analytics, Meta, TikTok, Hotjar or similar services, or cookies such as <code>_ga</code> and <code>_fbp</code>, appear in that window, they loaded before consent. Strictly necessary cookies (session, cart, security, remembering the consent choice itself) are allowed.</p>
+ <h2>The reject button matters too</h2>
+ <p>European regulators, including France’s CNIL and the European Data Protection Board, treat banners that make refusing harder than accepting as invalid consent. The CNIL fined Google €150 million and Facebook €60 million in 2021 over cookie refusal that took more clicks than acceptance. A “Reject all” option on the first layer, as visible as “Accept”, is the safe default.</p>
+ <h2>How to test it yourself</h2>
+ <ol>
+<li>Open your site in a private window and open DevTools → Network before the page loads. Do not click the banner.</li>
+<li>Look for requests to analytics and ad domains, and check DevTools → Application → Cookies.</li>
+<li>If you are outside the EU, use a VPN location in the EU: many consent tools only block trackers for EU visitors.</li>
+<li>Click “Reject”, reload, and check that the trackers stay off.</li>
+</ol>
+ <h2>What our scan checks</h2>
+ <p>We record every request and cookie set before any interaction with your banner and classify them by vendor (analytics, advertising, session replay). We also check whether the banner offers a reject option on the first layer. Because we scan from the US, the report says so and marks EU-only findings for review.</p>
+ <h2>Questions</h2>
+ <details><summary>Does this apply to US websites?</summary><p>It applies when you target or monitor visitors in the EU or UK. A US shop that sells to European customers should treat those visitors under EU rules.</p></details>
+ <details><summary>Is Google Consent Mode enough?</summary><p>Consent Mode changes how Google tags behave without consent, but tags still load. Whether that is acceptable depends on the mode and your setup; other vendors’ pixels need their own blocking.</p></details>
+ <div class="cta" id="check">
+ <h2>Check your site in a few minutes</h2>
+ <p>We open your site in a real browser from the US and run 10 automated checks: WCAG accessibility, trackers before consent, Global Privacy Control, the EU withdrawal button, auto-renewal disclosures and more. You get a dated PDF with the evidence.</p>
+ <form id="scan" class="scanform" novalidate>
+  <input id="url" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" aria-label="Website address" required>
+  <input id="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="E-mail for the report" required>
+  <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span>Scan my site free</button>
+ </form>
+ <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ <p class="fine">Free · no account · homepage plus 2 inner pages · report in your inbox in a few minutes</p>
+</div>
+ <h2>Related guides</h2>
+ <ul><li><a href="global-privacy-control-check.html">Global Privacy Control (GPC): how to check your website honours it</a></li><li><a href="eu-withdrawal-button.html">EU withdrawal button (19 June 2026): what online shops must add</a></li></ul>
+</div></section></main>
+<footer><div class="wrap row">
+ <span><span data-brand>Compliancebell</span> is an automated testing tool, not a law firm. Nothing here is legal advice.</span>
+ <span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../accessibility.html">Accessibility</a> · <a href="./">Guides</a></span>
+</div></footer>
+<script src="../config.js"></script>
+<script src="../scanform.js"></script>
+</body></html>
