@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>“Do Not Sell or Share My Personal Information” link: who needs it · Compliancebell</title>
+<meta name="description" content="Under the CCPA, covered businesses that sell or share personal data, including through ad pixels, must link to an opt-out from the homepage. Who is covered and how to check.">
+<link rel="canonical" href="https://compliancebell.com/guides/do-not-sell-or-share-link.html">
+<meta property="og:title" content="“Do Not Sell or Share My Personal Information” link: who needs it"><meta property="og:description" content="Under the CCPA, covered businesses that sell or share personal data, including through ad pixels, must link to an opt-out from the homepage. Who is covered and how to check."><meta property="og:type" content="article"><meta property="og:url" content="https://compliancebell.com/guides/do-not-sell-or-share-link.html">
+<meta name="theme-color" content="#0c1222">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.guide h2 { font-size: 24px; margin: 34px 0 10px; } .guide p, .guide li { color: var(--ink2); font-size: 17px; } .guide li { margin: 6px 0; }
+.guide kbd, .guide code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f5f9; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+.crumb { font-size: 14px; color: var(--mut); margin: 0 0 18px; } .crumb a { color: var(--mut); }
+.cta { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; margin: 40px 0 8px; }
+.cta h2 { margin-top: 0; } .gl { list-style: none; padding: 0; } .gl li { margin: 0 0 16px; } .gl a { font-weight: 700; font-size: 18px; }
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"“Do Not Sell or Share My Personal Information”: who needs the link, and where","description":"Under the CCPA, covered businesses that sell or share personal data, including through ad pixels, must link to an opt-out from the homepage. Who is covered and how to check.","dateModified":"2026-12-06","mainEntityOfPage":"https://compliancebell.com/guides/do-not-sell-or-share-link.html","publisher":{"@type":"Organization","name":"Compliancebell","url":"https://compliancebell.com"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a privacy policy link enough?","acceptedAnswer":{"@type":"Answer","text":"No. The opt-out link must lead to a working opt-out. A privacy policy is required separately (in California under CalOPPA for any site collecting personal data from Californians)."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26"><span data-brand>Compliancebell</span></a>
+ <nav><a href="../#checks">What we check</a><a href="../#pricing">Pricing</a><a href="./">Guides</a></nav>
+</div></header>
+<main><section><div class="wrap narrow guide">
+ <p class="crumb"><a href="./">Guides</a> › US privacy · CCPA §1798.135</p>
+ <p class="kicker">US privacy · CCPA §1798.135</p>
+ <h1 style="font-size:clamp(30px,4.4vw,42px)">“Do Not Sell or Share My Personal Information”: who needs the link, and where</h1>
+ <p class="fine" style="margin:0 0 22px">Updated 2026-12-06 · Plain-language summary, not legal advice.</p>
+ <p>The California Consumer Privacy Act (as amended by the CPRA) requires covered businesses that <strong>sell or share</strong> personal information to give consumers a clear way to opt out. On a website, that means a link titled <strong>“Do Not Sell or Share My Personal Information”</strong>, or the alternative <strong>“Your Privacy Choices”</strong> link with the official toggle icon, reachable from the homepage.</p>
+ <p><a class="btn" href="#check">Check my site free</a></p>
+ <h2>“Sharing” includes ad pixels</h2>
+ <p>Under the CPRA, “sharing” means disclosing personal information for cross-context behavioural advertising. If your site sends visitor data to advertising platforms through pixels or tags (Meta, TikTok, Google Ads and others), regulators treat that as sharing, even if no money changes hands.</p>
+ <h2>Who is covered</h2>
+ <p>The CCPA applies to for-profit businesses that do business in California and meet at least one threshold: annual gross revenue above about $26.6 million (adjusted for inflation), buying, selling or sharing the personal information of 100,000 or more consumers or households, or earning half or more of revenue from selling or sharing personal information. Several other states have opt-out rules with their own thresholds.</p>
+ <h2>How to check your site</h2>
+ <ol>
+<li>Look at your homepage footer for “Do Not Sell or Share My Personal Information” or “Your Privacy Choices”.</li>
+<li>Click it: does it actually let a visitor opt out (for example by turning off advertising tags), not just open a privacy policy?</li>
+<li>Check that your site also honours the <a href="global-privacy-control-check.html">Global Privacy Control</a> signal, which counts as the same opt-out.</li>
+</ol>
+ <h2>What our scan checks</h2>
+ <p>We look for the opt-out link on your homepage and, separately, test whether advertising requests still fire when GPC is on. If no link is found, the report notes that none may be needed if you do not sell or share personal data.</p>
+ <h2>Questions</h2>
+ <details><summary>Is a privacy policy link enough?</summary><p>No. The opt-out link must lead to a working opt-out. A privacy policy is required separately (in California under CalOPPA for any site collecting personal data from Californians).</p></details>
+ <div class="cta" id="check">
+ <h2>Check your site in a few minutes</h2>
+ <p>We open your site in a real browser from the US and run 10 automated checks: WCAG accessibility, trackers before consent, Global Privacy Control, the EU withdrawal button, auto-renewal disclosures and more. You get a dated PDF with the evidence.</p>
+ <form id="scan" class="scanform" novalidate>
+  <input id="url" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" aria-label="Website address" required>
+  <input id="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="E-mail for the report" required>
+  <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span>Scan my site free</button>
+ </form>
+ <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ <p class="fine">Free · no account · homepage plus 2 inner pages · report in your inbox in a few minutes</p>
+</div>
+ <h2>Related guides</h2>
+ <ul><li><a href="global-privacy-control-check.html">Global Privacy Control (GPC): how to check your website honours it</a></li><li><a href="california-auto-renewal-law.html">California auto-renewal law for websites: the 2025 rules in plain English</a></li></ul>
+</div></section></main>
+<footer><div class="wrap row">
+ <span><span data-brand>Compliancebell</span> is an automated testing tool, not a law firm. Nothing here is legal advice.</span>
+ <span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../accessibility.html">Accessibility</a> · <a href="./">Guides</a></span>
+</div></footer>
+<script src="../config.js"></script>
+<script src="../scanform.js"></script>
+</body></html>

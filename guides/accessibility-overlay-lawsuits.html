@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accessibility overlays and ADA lawsuits: why widgets don’t remove the risk · Compliancebell</title>
+<meta name="description" content="Accessibility overlay widgets promise one-line ADA compliance. Sites using them are still sued, and the FTC fined accessiBe $1 million in 2025. What to do instead.">
+<link rel="canonical" href="https://compliancebell.com/guides/accessibility-overlay-lawsuits.html">
+<meta property="og:title" content="Accessibility overlays and ADA lawsuits: why widgets don’t remove the risk"><meta property="og:description" content="Accessibility overlay widgets promise one-line ADA compliance. Sites using them are still sued, and the FTC fined accessiBe $1 million in 2025. What to do instead."><meta property="og:type" content="article"><meta property="og:url" content="https://compliancebell.com/guides/accessibility-overlay-lawsuits.html">
+<meta name="theme-color" content="#0c1222">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.guide h2 { font-size: 24px; margin: 34px 0 10px; } .guide p, .guide li { color: var(--ink2); font-size: 17px; } .guide li { margin: 6px 0; }
+.guide kbd, .guide code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f5f9; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+.crumb { font-size: 14px; color: var(--mut); margin: 0 0 18px; } .crumb a { color: var(--mut); }
+.cta { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; margin: 40px 0 8px; }
+.cta h2 { margin-top: 0; } .gl { list-style: none; padding: 0; } .gl li { margin: 0 0 16px; } .gl a { font-weight: 700; font-size: 18px; }
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Accessibility overlays and ADA lawsuits: why a widget doesn’t remove the risk","description":"Accessibility overlay widgets promise one-line ADA compliance. Sites using them are still sued, and the FTC fined accessiBe $1 million in 2025. What to do instead.","dateModified":"2026-12-06","mainEntityOfPage":"https://compliancebell.com/guides/accessibility-overlay-lawsuits.html","publisher":{"@type":"Organization","name":"Compliancebell","url":"https://compliancebell.com"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I remove my overlay?","acceptedAnswer":{"@type":"Answer","text":"That is your decision. What matters for risk is the underlying site: fix the issues an automated test finds, whether or not the widget stays."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26"><span data-brand>Compliancebell</span></a>
+ <nav><a href="../#checks">What we check</a><a href="../#pricing">Pricing</a><a href="./">Guides</a></nav>
+</div></header>
+<main><section><div class="wrap narrow guide">
+ <p class="crumb"><a href="./">Guides</a> › Accessibility · ADA · FTC</p>
+ <p class="kicker">Accessibility · ADA · FTC</p>
+ <h1 style="font-size:clamp(30px,4.4vw,42px)">Accessibility overlays and ADA lawsuits: why a widget doesn’t remove the risk</h1>
+ <p class="fine" style="margin:0 0 22px">Updated 2026-12-06 · Plain-language summary, not legal advice.</p>
+ <p>Accessibility overlays are scripts that add a toolbar or an “accessibility profile” button to a site and promise to make it compliant automatically. They are popular because they are cheap and quick to install. But they do not change your underlying code, and the problems that lawsuits cite (missing alt text, unlabeled buttons, keyboard traps) usually remain.</p>
+ <p><a class="btn" href="#check">Check my site free</a></p>
+ <h2>Sites with overlays are still sued</h2>
+ <p>Plaintiffs’ firms test the site itself, not the widget. Industry trackers have counted over a thousand US accessibility lawsuits in a single year against sites that already had an overlay installed. Many disability advocates also object to overlays because they can interfere with the screen readers people already use.</p>
+ <h2>The FTC and accessiBe</h2>
+ <p>In 2025 the US Federal Trade Commission finalised an order requiring accessiBe, one of the best-known overlay vendors, to pay $1 million and stop claiming that its product can make any website compliant with WCAG or the ADA. Any vendor that promises “instant ADA compliance” is making the kind of claim the FTC acted on.</p>
+ <h2>What to do instead</h2>
+ <ol>
+<li>Run an automated WCAG test on your key pages and fix the critical and serious items in your theme or code.</li>
+<li>Check keyboard navigation and focus visibility by hand.</li>
+<li>Publish an accessibility statement with a contact route for people who hit a barrier.</li>
+<li>Re-test after every theme or app change. Most regressions come from updates.</li>
+</ol>
+<p>If you keep an overlay for its user-facing features, do not rely on it as your fix and do not advertise it as making you compliant.</p>
+ <h2>What our scan checks</h2>
+ <p>We detect common overlays (accessiBe, UserWay, AudioEye, EqualWeb and others) from their scripts, and run the axe-core WCAG 2.2 AA tests on the real page, so you see the problems the widget does not fix.</p>
+ <h2>Questions</h2>
+ <details><summary>Should I remove my overlay?</summary><p>That is your decision. What matters for risk is the underlying site: fix the issues an automated test finds, whether or not the widget stays.</p></details>
+ <div class="cta" id="check">
+ <h2>Check your site in a few minutes</h2>
+ <p>We open your site in a real browser from the US and run 10 automated checks: WCAG accessibility, trackers before consent, Global Privacy Control, the EU withdrawal button, auto-renewal disclosures and more. You get a dated PDF with the evidence.</p>
+ <form id="scan" class="scanform" novalidate>
+  <input id="url" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" aria-label="Website address" required>
+  <input id="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="E-mail for the report" required>
+  <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span>Scan my site free</button>
+ </form>
+ <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ <p class="fine">Free · no account · homepage plus 2 inner pages · report in your inbox in a few minutes</p>
+</div>
+ <h2>Related guides</h2>
+ <ul><li><a href="ada-website-compliance-check.html">ADA website compliance check: what an automated test can find</a></li><li><a href="european-accessibility-act-online-shops.html">European Accessibility Act for online shops: what applies since June 2025</a></li></ul>
+</div></section></main>
+<footer><div class="wrap row">
+ <span><span data-brand>Compliancebell</span> is an automated testing tool, not a law firm. Nothing here is legal advice.</span>
+ <span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../accessibility.html">Accessibility</a> · <a href="./">Guides</a></span>
+</div></footer>
+<script src="../config.js"></script>
+<script src="../scanform.js"></script>
+</body></html>
