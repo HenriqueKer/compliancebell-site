@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://compliancebell.com/</loc></url>
+<url><loc>https://compliancebell.com/tools/</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://compliancebell.com/tools/gpc-checker.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://compliancebell.com/tools/cookie-consent-checker.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://compliancebell.com/tools/website-accessibility-checker.html</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://compliancebell.com/tools/alt-text-checker.html</loc><lastmod>2026-12-06</lastmod></url>
 <url><loc>https://compliancebell.com/guides/</loc><lastmod>2026-12-06</lastmod></url>
 <url><loc>https://compliancebell.com/guides/ada-website-compliance-check.html</loc><lastmod>2026-12-06</lastmod></url>
 <url><loc>https://compliancebell.com/guides/eu-withdrawal-button.html</loc><lastmod>2026-12-06</lastmod></url>

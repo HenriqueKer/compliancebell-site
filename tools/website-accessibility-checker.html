@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free website accessibility checker (WCAG 2.2 AA) · Compliancebell</title>
+<meta name="description" content="Free WCAG 2.2 AA test of your homepage and two inner pages in a real browser, with the failing rules, number of affected elements, example HTML and a suggested fix in a PDF report.">
+<link rel="canonical" href="https://compliancebell.com/tools/website-accessibility-checker.html">
+<meta property="og:title" content="Free website accessibility checker (WCAG 2.2 AA)"><meta property="og:description" content="Free WCAG 2.2 AA test of your homepage and two inner pages in a real browser, with the failing rules, number of affected elements, example HTML and a suggested fix in a PDF report."><meta property="og:type" content="website"><meta property="og:url" content="https://compliancebell.com/tools/website-accessibility-checker.html">
+<meta name="theme-color" content="#0c1222">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.guide h2 { font-size: 24px; margin: 34px 0 10px; } .guide p, .guide li { color: var(--ink2); font-size: 17px; } .guide li { margin: 6px 0; }
+.guide kbd, .guide code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f5f9; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+.crumb { font-size: 14px; color: var(--mut); margin: 0 0 18px; } .crumb a { color: var(--mut); }
+.cta { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; margin: 40px 0 8px; }
+.cta h2 { margin-top: 0; } .gl { list-style: none; padding: 0; } .gl li { margin: 0 0 16px; } .gl a { font-weight: 700; font-size: 18px; }
+.tool { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; margin: 0 0 28px; }
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Free website accessibility checker (WCAG 2.2 AA)","description":"Free WCAG 2.2 AA test of your homepage and two inner pages in a real browser, with the failing rules, number of affected elements, example HTML and a suggested fix in a PDF report.","url":"https://compliancebell.com/tools/website-accessibility-checker.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Compliancebell","url":"https://compliancebell.com"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which pages do you test?","acceptedAnswer":{"@type":"Answer","text":"The free scan tests your homepage plus 2 inner pages we pick from your links (product, cart, contact). Monthly monitoring tests up to 25 pages."}},{"@type":"Question","name":"Is this the same as Lighthouse or WAVE?","acceptedAnswer":{"@type":"Answer","text":"It uses axe-core, the engine behind many accessibility tools, with the WCAG 2.2 AA rules. The difference is that we test several pages at once and send a dated PDF with the evidence."}},{"@type":"Question","name":"Does it make my site compliant?","acceptedAnswer":{"@type":"Answer","text":"No tool can. It finds the automatically detectable problems so you can fix them."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26"><span data-brand>Compliancebell</span></a>
+ <nav><a href="../#checks">What we check</a><a href="../#pricing">Pricing</a><a href="../tools/">Free tools</a><a href="../guides/">Guides</a></nav>
+</div></header>
+<main><section><div class="wrap narrow guide">
+ <p class="crumb"><a href="./">Free tools</a> › Accessibility</p>
+ <p class="kicker">Free tool · Accessibility</p>
+ <h1 style="font-size:clamp(30px,4.4vw,42px)">Free website accessibility checker (WCAG 2.2 AA)</h1>
+ <p class="lead">We open your homepage and two inner pages (such as a product page and your cart or contact page) in a real Chrome browser, scroll them so lazy content loads, and run the axe-core accessibility engine with the WCAG 2.2 AA rules.</p>
+ <div class="tool" id="check">
+ <form id="scan" class="scanform" novalidate data-focus="a11y">
+  <input id="url" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" aria-label="Website address" required>
+  <input id="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="E-mail for the report" required>
+  <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span>Scan my site free</button>
+ </form>
+ <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ <p class="fine">Free · no account · homepage plus 2 inner pages · report in your inbox in a few minutes</p>
+ </div>
+ <h2>What this checker tests</h2>
+ <ul><li>Automated WCAG 2.2 AA rules: missing alt text, buttons and links without a name, form fields without labels, low contrast, missing page language and more</li><li>How many elements fail each rule, with an example of the HTML</li><li>Whether an accessibility overlay widget is installed (accessiBe, UserWay, EqualWeb and others)</li><li>Whether you link an accessibility statement</li></ul>
+ <h2>Why check accessibility?</h2>
+ <p>Thousands of ADA website lawsuits and demand letters are filed in the US every year, most against small online businesses, and they almost always cite WCAG failures that automated tools can find. In the EU, the European Accessibility Act has applied to online shops since 28 June 2025.</p>
+ <h2>How to read the result</h2>
+ <ul>
+<li><b>Issue</b>: at least one critical or serious WCAG failure. Fix those first: they're the ones that appear in complaints.</li>
+<li><b>Review</b>: only moderate or minor failures.</li>
+<li><b>OK</b>: nothing automatically detectable on the pages we tested.</li>
+</ul>
+<p>Automated tests find only part of WCAG (often quoted as about a third). A clean result lowers your risk; it is not proof of compliance.</p>
+ <h2>About overlay widgets</h2>
+ <p>Overlay widgets promise one-line “compliance” but don't change the underlying code, and the FTC fined accessiBe $1 million in 2025 over that kind of claim. Our checker tells you if one is installed. <a href="../guides/accessibility-overlay-lawsuits.html">More on overlays</a>.</p>
+ <h2>Questions</h2>
+ <details><summary>Which pages do you test?</summary><p>The free scan tests your homepage plus 2 inner pages we pick from your links (product, cart, contact). Monthly monitoring tests up to 25 pages.</p></details>
+ <details><summary>Is this the same as Lighthouse or WAVE?</summary><p>It uses axe-core, the engine behind many accessibility tools, with the WCAG 2.2 AA rules. The difference is that we test several pages at once and send a dated PDF with the evidence.</p></details>
+ <details><summary>Does it make my site compliant?</summary><p>No tool can. It finds the automatically detectable problems so you can fix them.</p></details>
+ <p class="fine" style="margin-top:28px">Automated testing, not legal advice. A clean result is not proof of compliance.</p>
+ <h2>Guides</h2>
+ <ul><li><a href="../guides/ada-website-compliance-check.html">ADA website compliance check: what an automated test can find</a></li><li><a href="../guides/european-accessibility-act-online-shops.html">European Accessibility Act for online shops: what applies since June 2025</a></li></ul>
+ <h2>Other free tools</h2>
+ <ul><li><a href="gpc-checker.html">GPC checker: does your website honour Global Privacy Control?</a></li><li><a href="cookie-consent-checker.html">Cookie consent checker: what loads before your cookie banner?</a></li><li><a href="alt-text-checker.html">Alt text checker: find images without alt text</a></li></ul>
+</div></section></main>
+<footer><div class="wrap row">
+ <span><span data-brand>Compliancebell</span> is an automated testing tool, not a law firm. Nothing here is legal advice.</span>
+ <span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../accessibility.html">Accessibility</a> · <a href="../tools/">Free tools</a> · <a href="../guides/">Guides</a></span>
+</div></footer>
+<script src="../config.js"></script>
+<script src="../hit.js"></script>
+<script src="../scanform.js"></script>
+</body></html>

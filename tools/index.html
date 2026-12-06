@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free website compliance tools · Compliancebell</title>
+<meta name="description" content="Free checkers for the website problems behind most demand letters and complaints: GPC, cookies before consent, WCAG accessibility and missing alt text.">
+<link rel="canonical" href="https://compliancebell.com/tools/">
+<meta property="og:title" content="Free website compliance tools"><meta property="og:description" content="Free checkers for the website problems behind most demand letters and complaints: GPC, cookies before consent, WCAG accessibility and missing alt text."><meta property="og:type" content="website"><meta property="og:url" content="https://compliancebell.com/tools/">
+<meta name="theme-color" content="#0c1222">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.guide h2 { font-size: 24px; margin: 34px 0 10px; } .guide p, .guide li { color: var(--ink2); font-size: 17px; } .guide li { margin: 6px 0; }
+.guide kbd, .guide code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f5f9; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+.crumb { font-size: 14px; color: var(--mut); margin: 0 0 18px; } .crumb a { color: var(--mut); }
+.cta { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; margin: 40px 0 8px; }
+.cta h2 { margin-top: 0; } .gl { list-style: none; padding: 0; } .gl li { margin: 0 0 16px; } .gl a { font-weight: 700; font-size: 18px; }
+.tool { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; margin: 0 0 28px; }
+</style>
+
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26"><span data-brand>Compliancebell</span></a>
+ <nav><a href="../#checks">What we check</a><a href="../#pricing">Pricing</a><a href="../tools/">Free tools</a><a href="../guides/">Guides</a></nav>
+</div></header>
+<main><section><div class="wrap narrow guide">
+ <p class="kicker">Free tools</p>
+ <h1 style="font-size:clamp(30px,4.4vw,42px)">Free website compliance tools</h1>
+ <p class="lead">Each tool opens your site in a real browser from the US and e-mails you a dated PDF with the evidence. No account needed.</p>
+ <ul class="gl">
+  <li><a href="gpc-checker.html">GPC checker: does your website honour Global Privacy Control?</a><br><span class="fine">Free Global Privacy Control test. We load your site twice in a real browser, with and without the GPC signal, and show which ad trackers still fire when a visitor opts out.</span></li>
+  <li><a href="cookie-consent-checker.html">Cookie consent checker: what loads before your cookie banner?</a><br><span class="fine">Free cookie consent test. We open your site in a real browser without clicking anything and list every ad and analytics tracker and cookie that loads before consent, plus whether the banner has a Reject option.</span></li>
+  <li><a href="website-accessibility-checker.html">Free website accessibility checker (WCAG 2.2 AA)</a><br><span class="fine">Free WCAG 2.2 AA test of your homepage and two inner pages in a real browser, with the failing rules, number of affected elements, example HTML and a suggested fix in a PDF report.</span></li>
+  <li><a href="alt-text-checker.html">Alt text checker: find images without alt text</a><br><span class="fine">Free alt text test. We check your homepage and two inner pages in a real browser for images, image links, image buttons and SVGs without a text alternative, and e-mail you the list.</span></li>
+ </ul>
+ <div class="cta" id="check">
+ <h2>Or check everything at once</h2>
+ <p>We open your site in a real browser from the US and run 10 automated checks: WCAG accessibility, trackers before consent, Global Privacy Control, the EU withdrawal button, auto-renewal disclosures and more. You get a dated PDF with the evidence.</p>
+ <form id="scan" class="scanform" novalidate>
+  <input id="url" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" aria-label="Website address" required>
+  <input id="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="E-mail for the report" required>
+  <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span>Scan my site free</button>
+ </form>
+ <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ <p class="fine">Free · no account · homepage plus 2 inner pages · report in your inbox in a few minutes</p>
+</div>
+</div></section></main>
+<footer><div class="wrap row">
+ <span><span data-brand>Compliancebell</span> is an automated testing tool, not a law firm. Nothing here is legal advice.</span>
+ <span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../accessibility.html">Accessibility</a> · <a href="../tools/">Free tools</a> · <a href="../guides/">Guides</a></span>
+</div></footer>
+<script src="../config.js"></script>
+<script src="../hit.js"></script>
+<script src="../scanform.js"></script>
+</body></html>

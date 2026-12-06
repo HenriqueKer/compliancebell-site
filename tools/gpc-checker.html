@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPC checker: does your website honour Global Privacy Control? · Compliancebell</title>
+<meta name="description" content="Free Global Privacy Control test. We load your site twice in a real browser, with and without the GPC signal, and show which ad trackers still fire when a visitor opts out.">
+<link rel="canonical" href="https://compliancebell.com/tools/gpc-checker.html">
+<meta property="og:title" content="GPC checker: does your website honour Global Privacy Control?"><meta property="og:description" content="Free Global Privacy Control test. We load your site twice in a real browser, with and without the GPC signal, and show which ad trackers still fire when a visitor opts out."><meta property="og:type" content="website"><meta property="og:url" content="https://compliancebell.com/tools/gpc-checker.html">
+<meta name="theme-color" content="#0c1222">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.guide h2 { font-size: 24px; margin: 34px 0 10px; } .guide p, .guide li { color: var(--ink2); font-size: 17px; } .guide li { margin: 6px 0; }
+.guide kbd, .guide code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f5f9; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+.crumb { font-size: 14px; color: var(--mut); margin: 0 0 18px; } .crumb a { color: var(--mut); }
+.cta { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; margin: 40px 0 8px; }
+.cta h2 { margin-top: 0; } .gl { list-style: none; padding: 0; } .gl li { margin: 0 0 16px; } .gl a { font-weight: 700; font-size: 18px; }
+.tool { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; margin: 0 0 28px; }
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"GPC checker: does your website honour Global Privacy Control?","description":"Free Global Privacy Control test. We load your site twice in a real browser, with and without the GPC signal, and show which ad trackers still fire when a visitor opts out.","url":"https://compliancebell.com/tools/gpc-checker.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Compliancebell","url":"https://compliancebell.com"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this check send my visitors' data anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. We only visit your public pages like any browser would. Nothing is installed on your site."}},{"@type":"Question","name":"Why does it scan from the US?","acceptedAnswer":{"@type":"Answer","text":"Many consent tools apply GPC only to US visitors (or only to California). A US scan shows what a US visitor gets."}},{"@type":"Question","name":"What else is in the report?","acceptedAnswer":{"@type":"Answer","text":"The free scan also runs our other checks (accessibility, cookie consent, privacy policy and more). The GPC result is shown first."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26"><span data-brand>Compliancebell</span></a>
+ <nav><a href="../#checks">What we check</a><a href="../#pricing">Pricing</a><a href="../tools/">Free tools</a><a href="../guides/">Guides</a></nav>
+</div></header>
+<main><section><div class="wrap narrow guide">
+ <p class="crumb"><a href="./">Free tools</a> › US privacy</p>
+ <p class="kicker">Free tool · US privacy</p>
+ <h1 style="font-size:clamp(30px,4.4vw,42px)">GPC checker: does your website honour Global Privacy Control?</h1>
+ <p class="lead">We load your homepage twice in a real Chrome browser from the US: once normally, once with the Global Privacy Control signal on. Then we compare every request and show which advertising trackers still load for a visitor who opted out.</p>
+ <div class="tool" id="check">
+ <form id="scan" class="scanform" novalidate data-focus="gpc">
+  <input id="url" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" aria-label="Website address" required>
+  <input id="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="E-mail for the report" required>
+  <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span>Scan my site free</button>
+ </form>
+ <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ <p class="fine">Free · no account · homepage plus 2 inner pages · report in your inbox in a few minutes</p>
+ </div>
+ <h2>What this checker tests</h2>
+ <ul><li>Whether Meta, TikTok, Google Ads and other ad pixels <b>stop loading</b> when the browser sends <code>Sec-GPC: 1</code> and <code>navigator.globalPrivacyControl = true</code></li><li>Which ad cookies are still set with GPC on (for example <code>_fbp</code>, <code>_gcl_au</code>, <code>_ttp</code>)</li><li>Whether you publish <code>/.well-known/gpc.json</code></li><li>Whether your site links a “Do Not Sell or Share” / “Your Privacy Choices” page</li></ul>
+ <h2>Why GPC matters now</h2>
+ <p>California requires businesses that “sell” or “share” personal data to treat the GPC browser signal as a valid opt-out, and about a dozen other states (Colorado, Connecticut, Texas, Oregon, Montana, New Jersey and more) have similar rules. Advertising pixels count as sharing. California, Colorado and Connecticut ran a joint enforcement sweep on GPC in 2025, and the first California settlement over ignored GPC signals (Sephora, 2022) cost $1.2 million.</p>
+ <h2>How to read the result</h2>
+ <ul>
+<li><b>OK</b>: no ad trackers loaded, or they all stopped when GPC was on.</li>
+<li><b>Issue</b>: some ad trackers still loaded with GPC on. The report lists each one, so you can find the tag or app that ignores the signal.</li>
+</ul>
+<p>Most consent tools (OneTrust, Cookiebot, Osano, Shopify's customer privacy API and others) have a GPC setting; it is often off by default or only applied to some regions.</p>
+ <h2>Test it by hand</h2>
+ <p>Install a browser with GPC built in (Firefox with the setting on, Brave or DuckDuckGo), open your site in a private window, then look at the Network tab in developer tools for requests to <code>facebook.com/tr</code>, <code>analytics.tiktok.com</code> or <code>googleadservices.com</code>. Our checker does the same, side by side, and keeps the evidence.</p>
+ <h2>Questions</h2>
+ <details><summary>Does this check send my visitors' data anywhere?</summary><p>No. We only visit your public pages like any browser would. Nothing is installed on your site.</p></details>
+ <details><summary>Why does it scan from the US?</summary><p>Many consent tools apply GPC only to US visitors (or only to California). A US scan shows what a US visitor gets.</p></details>
+ <details><summary>What else is in the report?</summary><p>The free scan also runs our other checks (accessibility, cookie consent, privacy policy and more). The GPC result is shown first.</p></details>
+ <p class="fine" style="margin-top:28px">Automated testing, not legal advice. A clean result is not proof of compliance.</p>
+ <h2>Guides</h2>
+ <ul><li><a href="../guides/global-privacy-control-check.html">Global Privacy Control (GPC): how to check your website honours it</a></li><li><a href="../guides/do-not-sell-or-share-link.html">“Do Not Sell or Share My Personal Information” link: who needs it</a></li></ul>
+ <h2>Other free tools</h2>
+ <ul><li><a href="cookie-consent-checker.html">Cookie consent checker: what loads before your cookie banner?</a></li><li><a href="website-accessibility-checker.html">Free website accessibility checker (WCAG 2.2 AA)</a></li><li><a href="alt-text-checker.html">Alt text checker: find images without alt text</a></li></ul>
+</div></section></main>
+<footer><div class="wrap row">
+ <span><span data-brand>Compliancebell</span> is an automated testing tool, not a law firm. Nothing here is legal advice.</span>
+ <span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../accessibility.html">Accessibility</a> · <a href="../tools/">Free tools</a> · <a href="../guides/">Guides</a></span>
+</div></footer>
+<script src="../config.js"></script>
+<script src="../hit.js"></script>
+<script src="../scanform.js"></script>
+</body></html>
