@@ -1,4 +1,5 @@
-// Free-scan form, shared by the homepage and the guides. Needs config.js first and a #scan form with #url, #email, #msg.
+// Free-scan form, shared by the homepage, the guides and the tools. Needs config.js first and a #scan form with #url, #email, #msg.
+// A tool page sets data-focus on the form ("gpc", "cookies", "a11y", "alt") so the result page shows that check first.
 (() => {
   const $ = (s) => document.querySelector(s);
   document.querySelectorAll('[data-brand]').forEach((e) => { e.textContent = CONFIG.brand; });
@@ -16,7 +17,12 @@
       const r = await fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/ss_request_scan`, { method: 'POST', headers: { apikey: CONFIG.anonKey, authorization: `Bearer ${CONFIG.anonKey}`, 'content-type': 'application/json' }, body: JSON.stringify({ p_url: url, p_email: email }) });
       const body = await r.json().catch(() => null);
       if (!r.ok) { const k = Object.keys(ERR).find((k) => String(body?.message ?? '').includes(k)); say(ERR[k] ?? 'Something went wrong. Please try again.'); }
-      else { if (window.plausible) plausible('scan'); location.href = `/scan.html?t=${encodeURIComponent(body)}`; return; }
+      else {
+        window.cbHit?.(`scan:${location.pathname.replace(/\/index\.html$/, '/')}`);
+        const focus = form.dataset.focus ? `&focus=${encodeURIComponent(form.dataset.focus)}` : '';
+        location.href = `/scan.html?t=${encodeURIComponent(body)}${focus}`;
+        return;
+      }
     } catch { say('No connection. Please try again.'); }
     btn.disabled = false; btn.classList.remove('loading');
   });

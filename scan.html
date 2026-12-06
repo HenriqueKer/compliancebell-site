@@ -15,6 +15,14 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 document.querySelectorAll('[data-brand]').forEach((e) => { e.textContent = CONFIG.brand; });
 const t = new URLSearchParams(location.search).get('t');
+const focus = new URLSearchParams(location.search).get('focus');
+// Tool pages (site/tools) send ?focus= so their result comes first.
+const FOCUS = {
+  gpc: { title: 'Your Global Privacy Control result', checks: ['us-gpc', 'us-optout-link'] },
+  cookies: { title: 'Your cookie consent result', checks: ['eu-cookies-preconsent', 'eu-cookies-reject'] },
+  a11y: { title: 'Your accessibility result', checks: ['a11y-automated', 'a11y-overlay', 'a11y-statement'] },
+  alt: { title: 'Your alt text result', checks: ['a11y-automated'], axe: ['image-alt', 'input-image-alt', 'role-img-alt', 'svg-img-alt', 'area-alt', 'object-alt'] },
+};
 const LABEL = { fail: 'Issue', warn: 'Review', info: 'Info', pass: 'OK' };
 const ORDER = { fail: 0, warn: 1, info: 2, pass: 3 };
 let timer = null;
@@ -30,8 +38,20 @@ function show(s) {
     const c = s.summary.counts ?? {};
     $('#h').textContent = c.fail || c.warn ? `${s.host}: ${c.fail} issue${c.fail === 1 ? '' : 's'}, ${c.warn} to review` : `${s.host}: nothing flagged`;
     $('#p').textContent = 'The full PDF report, with evidence and suggested fixes, is in your inbox.';
-    const rows = s.summary.checks.filter((x) => x.status !== 'na').sort((a, b) => ORDER[a.status] - ORDER[b.status]);
-    $('#list').innerHTML = `<div style="margin-top:18px">${rows.map((x) => `<div class="check"><div><span class="pill ${x.status}">${LABEL[x.status]}</span></div><div><b>${esc(x.title)}</b><div style="color:var(--ink2);font-size:15px">${esc(x.summary)}</div></div></div>`).join('')}</div>
+    const row = (x) => `<div class="check"><div><span class="pill ${x.status}">${LABEL[x.status]}</span></div><div><b>${esc(x.title)}</b><div style="color:var(--ink2);font-size:15px">${esc(x.summary)}</div>${(x.status === 'fail' || x.status === 'warn') && x.fix ? `<div style="font-size:14px;margin-top:4px"><b>Fix:</b> ${esc(x.fix)}</div>` : ''}</div></div>`;
+    const f = FOCUS[focus];
+    const shown = s.summary.checks.filter((x) => x.status !== 'na');
+    const top = f ? shown.filter((x) => f.checks.includes(x.id)) : [];
+    const rest = shown.filter((x) => !top.includes(x)).sort((a, b) => ORDER[a.status] - ORDER[b.status]);
+    let head = '';
+    if (f) {
+      const alt = f.axe ? (s.summary.axe ?? []).filter((a) => f.axe.includes(a.id)) : [];
+      const altRows = f.axe ? (alt.length
+        ? alt.map((a) => row({ status: 'fail', title: a.help, summary: `${a.nodes} element${a.nodes === 1 ? '' : 's'} on the pages we tested (${a.impact}).`, fix: 'Add a short alt attribute that says what the image shows or what the link does; use alt="" for purely decorative images.' })).join('')
+        : row({ status: 'pass', title: 'Alt text', summary: `No images without alt text on the ${s.summary.pages} page${s.summary.pages === 1 ? '' : 's'} we tested.` })) : '';
+      head = `<h2 style="font-size:22px;margin:22px 0 6px">${esc(f.title)}</h2>${altRows}${top.map(row).join('')}<h2 style="font-size:22px;margin:26px 0 6px">All checks</h2>`;
+    }
+    $('#list').innerHTML = `<div style="margin-top:18px">${head}${rest.map(row).join('')}</div>
       <p class="fine">Automated scan from ${esc(where(s.summary.scannedFrom))} on ${new Date(s.summary.scannedAt).toUTCString()}. Not legal advice or a certification of compliance.</p>
       <p style="margin-top:18px"><a class="btn" href="monitor.html?t=${encodeURIComponent(t)}">Monitor ${esc(s.host)} every month →</a></p>`;
   }

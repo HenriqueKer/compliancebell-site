@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cookie consent checker: what loads before your cookie banner? · Compliancebell</title>
+<meta name="description" content="Free cookie consent test. We open your site in a real browser without clicking anything and list every ad and analytics tracker and cookie that loads before consent, plus whether the banner has a Reject option.">
+<link rel="canonical" href="https://compliancebell.com/tools/cookie-consent-checker.html">
+<meta property="og:title" content="Cookie consent checker: what loads before your cookie banner?"><meta property="og:description" content="Free cookie consent test. We open your site in a real browser without clicking anything and list every ad and analytics tracker and cookie that loads before consent, plus whether the banner has a Reject option."><meta property="og:type" content="website"><meta property="og:url" content="https://compliancebell.com/tools/cookie-consent-checker.html">
+<meta name="theme-color" content="#0c1222">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.guide h2 { font-size: 24px; margin: 34px 0 10px; } .guide p, .guide li { color: var(--ink2); font-size: 17px; } .guide li { margin: 6px 0; }
+.guide kbd, .guide code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f5f9; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+.crumb { font-size: 14px; color: var(--mut); margin: 0 0 18px; } .crumb a { color: var(--mut); }
+.cta { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; margin: 40px 0 8px; }
+.cta h2 { margin-top: 0; } .gl { list-style: none; padding: 0; } .gl li { margin: 0 0 16px; } .gl a { font-weight: 700; font-size: 18px; }
+.tool { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; margin: 0 0 28px; }
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Cookie consent checker: what loads before your cookie banner?","description":"Free cookie consent test. We open your site in a real browser without clicking anything and list every ad and analytics tracker and cookie that loads before consent, plus whether the banner has a Reject option.","url":"https://compliancebell.com/tools/cookie-consent-checker.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Compliancebell","url":"https://compliancebell.com"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a cookie banner enough?","acceptedAnswer":{"@type":"Answer","text":"No. If trackers load before the visitor chooses, the banner does not give you valid consent."}},{"@type":"Question","name":"Do I need consent for analytics?","acceptedAnswer":{"@type":"Answer","text":"In the EU and UK, usually yes for analytics that set cookies or identify devices. Some cookieless, aggregate tools may be exempt; check with your adviser."}},{"@type":"Question","name":"What else is in the report?","acceptedAnswer":{"@type":"Answer","text":"The free scan also runs our accessibility, GPC and other checks. The cookie result is shown first."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26"><span data-brand>Compliancebell</span></a>
+ <nav><a href="../#checks">What we check</a><a href="../#pricing">Pricing</a><a href="../tools/">Free tools</a><a href="../guides/">Guides</a></nav>
+</div></header>
+<main><section><div class="wrap narrow guide">
+ <p class="crumb"><a href="./">Free tools</a> › Cookies &amp; GDPR</p>
+ <p class="kicker">Free tool · Cookies &amp; GDPR</p>
+ <h1 style="font-size:clamp(30px,4.4vw,42px)">Cookie consent checker: what loads before your cookie banner?</h1>
+ <p class="lead">We open your site in a real Chrome browser and don't click anything. Every advertising and analytics request and cookie that appears before a consent choice goes in the report, along with what your cookie banner offers on its first layer.</p>
+ <div class="tool" id="check">
+ <form id="scan" class="scanform" novalidate data-focus="cookies">
+  <input id="url" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" aria-label="Website address" required>
+  <input id="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="E-mail for the report" required>
+  <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span>Scan my site free</button>
+ </form>
+ <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ <p class="fine">Free · no account · homepage plus 2 inner pages · report in your inbox in a few minutes</p>
+ </div>
+ <h2>What this checker tests</h2>
+ <ul><li>Ad and analytics trackers that load <b>before any consent choice</b> (Meta Pixel, Google Analytics, TikTok, Hotjar, Clarity, Klaviyo and 50+ others)</li><li>Ad and analytics cookies set before consent (<code>_ga</code>, <code>_fbp</code>, <code>_gcl_au</code>…)</li><li>Which consent tool you use, if any</li><li>Whether the banner's first layer has a <b>Reject</b> option as visible as Accept</li></ul>
+ <h2>Why “before consent” is the test that matters</h2>
+ <p>Under the EU ePrivacy Directive and the GDPR, non-essential cookies and pixels may only load after a visitor agrees. Regulators such as France's CNIL have fined companies for trackers that fire as soon as the page opens, even when a banner is shown. A banner that only <i>looks</i> right is not enough: what matters is what the browser loads.</p>
+ <h2>How to read the result</h2>
+ <ul>
+<li><b>OK</b>: nothing loaded before a choice.</li>
+<li><b>Review</b> or <b>Issue</b>: the report lists each tracker and cookie by name. The usual cause is a tag added directly to the theme, or a marketing app that doesn't wait for the consent tool.</li>
+</ul>
+<p>Our scanner runs from the US. Many consent tools only block trackers for EU visitors, so the result notes when it may differ for someone in Europe.</p>
+ <h2>Common fixes</h2>
+ <ul>
+<li>Load marketing tags through your consent tool (or Google Tag Manager with consent triggers), not directly in the theme.</li>
+<li>Google Consent Mode alone does not stop Meta, TikTok or other third-party pixels.</li>
+<li>Add a “Reject all” button next to “Accept all”, with the same size and colour.</li>
+</ul>
+ <h2>Questions</h2>
+ <details><summary>Is a cookie banner enough?</summary><p>No. If trackers load before the visitor chooses, the banner does not give you valid consent.</p></details>
+ <details><summary>Do I need consent for analytics?</summary><p>In the EU and UK, usually yes for analytics that set cookies or identify devices. Some cookieless, aggregate tools may be exempt; check with your adviser.</p></details>
+ <details><summary>What else is in the report?</summary><p>The free scan also runs our accessibility, GPC and other checks. The cookie result is shown first.</p></details>
+ <p class="fine" style="margin-top:28px">Automated testing, not legal advice. A clean result is not proof of compliance.</p>
+ <h2>Guides</h2>
+ <ul><li><a href="../guides/cookies-before-consent.html">Are trackers loading before cookie consent? How to check your site</a></li><li><a href="../guides/global-privacy-control-check.html">Global Privacy Control (GPC): how to check your website honours it</a></li></ul>
+ <h2>Other free tools</h2>
+ <ul><li><a href="gpc-checker.html">GPC checker: does your website honour Global Privacy Control?</a></li><li><a href="website-accessibility-checker.html">Free website accessibility checker (WCAG 2.2 AA)</a></li><li><a href="alt-text-checker.html">Alt text checker: find images without alt text</a></li></ul>
+</div></section></main>
+<footer><div class="wrap row">
+ <span><span data-brand>Compliancebell</span> is an automated testing tool, not a law firm. Nothing here is legal advice.</span>
+ <span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../accessibility.html">Accessibility</a> · <a href="../tools/">Free tools</a> · <a href="../guides/">Guides</a></span>
+</div></footer>
+<script src="../config.js"></script>
+<script src="../hit.js"></script>
+<script src="../scanform.js"></script>
+</body></html>
