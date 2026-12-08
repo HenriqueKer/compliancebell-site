@@ -21,7 +21,10 @@ const FOCUS = {
   gpc: { title: 'Your Global Privacy Control result', checks: ['us-gpc', 'us-optout-link'] },
   cookies: { title: 'Your cookie consent result', checks: ['eu-cookies-preconsent', 'eu-cookies-reject'] },
   a11y: { title: 'Your accessibility result', checks: ['a11y-automated', 'a11y-overlay', 'a11y-statement'] },
-  alt: { title: 'Your alt text result', checks: ['a11y-automated'], axe: ['image-alt', 'input-image-alt', 'role-img-alt', 'svg-img-alt', 'area-alt', 'object-alt'] },
+  alt: { title: 'Your alt text result', checks: ['a11y-automated'], axe: ['image-alt', 'input-image-alt', 'role-img-alt', 'svg-img-alt', 'area-alt', 'object-alt'], okTitle: 'Alt text', ok: 'No images without alt text', fix: 'Add a short alt attribute that says what the image shows or what the link does; use alt="" for purely decorative images.' },
+  contrast: { title: 'Your color contrast result', checks: ['a11y-automated'], axe: ['color-contrast'], okTitle: 'Color contrast', ok: 'No text below the WCAG AA contrast ratio', fix: 'Darken the text or lighten the background until the ratio is at least 4.5:1 (3:1 for large text). Theme color settings usually fix every page at once.' },
+  withdrawal: { title: 'Your EU withdrawal button result', checks: ['eu-withdrawal'] },
+  renewal: { title: 'Your auto-renewal result', checks: ['us-auto-renewal'] },
 };
 const LABEL = { fail: 'Issue', warn: 'Review', info: 'Info', pass: 'OK' };
 const ORDER = { fail: 0, warn: 1, info: 2, pass: 3 };
@@ -56,8 +59,8 @@ function show(s) {
     if (f) {
       const alt = f.axe ? (s.summary.axe ?? []).filter((a) => f.axe.includes(a.id)) : [];
       const altRows = f.axe ? (alt.length
-        ? alt.map((a) => row({ status: 'fail', title: a.help, summary: `${a.nodes} element${a.nodes === 1 ? '' : 's'} on the pages we tested (${a.impact}).`, fix: 'Add a short alt attribute that says what the image shows or what the link does; use alt="" for purely decorative images.' })).join('')
-        : row({ status: 'pass', title: 'Alt text', summary: `No images without alt text on the ${s.summary.pages} page${s.summary.pages === 1 ? '' : 's'} we tested.` })) : '';
+        ? alt.map((a) => row({ status: 'fail', title: a.help, summary: `${a.nodes} element${a.nodes === 1 ? '' : 's'} on the pages we tested (${a.impact}).`, fix: f.fix })).join('')
+        : row({ status: 'pass', title: f.okTitle, summary: `${f.ok} on the ${s.summary.pages} page${s.summary.pages === 1 ? '' : 's'} we tested.` })) : '';
       head = `<h2 style="font-size:22px;margin:22px 0 6px">${esc(f.title)}</h2>${altRows}${top.map(row).join('')}<h2 style="font-size:22px;margin:26px 0 6px">All checks</h2>`;
     }
     $('#list').innerHTML = `<div style="margin-top:18px">${head}${rest.map(row).join('')}</div>

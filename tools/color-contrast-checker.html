@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website color contrast checker: test real pages against WCAG · Compliancebell</title>
+<meta name="description" content="Free color contrast test for whole web pages. We open your homepage and two inner pages in a real browser and list every piece of text that falls below the WCAG 2.2 AA contrast ratio.">
+<link rel="canonical" href="https://compliancebell.com/tools/color-contrast-checker.html">
+<meta property="og:title" content="Website color contrast checker: test real pages against WCAG"><meta property="og:description" content="Free color contrast test for whole web pages. We open your homepage and two inner pages in a real browser and list every piece of text that falls below the WCAG 2.2 AA contrast ratio."><meta property="og:type" content="website"><meta property="og:url" content="https://compliancebell.com/tools/color-contrast-checker.html">
+<meta name="theme-color" content="#0c1222">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>
+.guide h2 { font-size: 24px; margin: 34px 0 10px; } .guide p, .guide li { color: var(--ink2); font-size: 17px; } .guide li { margin: 6px 0; }
+.guide kbd, .guide code { font: 14px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f5f9; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+.crumb { font-size: 14px; color: var(--mut); margin: 0 0 18px; } .crumb a { color: var(--mut); }
+.cta { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; margin: 40px 0 8px; }
+.cta h2 { margin-top: 0; } .gl { list-style: none; padding: 0; } .gl li { margin: 0 0 16px; } .gl a { font-weight: 700; font-size: 18px; }
+.tool { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; margin: 0 0 28px; }
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Website color contrast checker: test your real pages, not one color pair","description":"Free color contrast test for whole web pages. We open your homepage and two inner pages in a real browser and list every piece of text that falls below the WCAG 2.2 AA contrast ratio.","url":"https://compliancebell.com/tools/color-contrast-checker.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Compliancebell","url":"https://compliancebell.com"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Isn't a color picker contrast checker enough?","acceptedAnswer":{"@type":"Answer","text":"It tells you whether one pair of colors passes. A page test finds where failing pairs are actually used, including ones you didn't pick on purpose, like app widgets and banners."}},{"@type":"Question","name":"Does low contrast lead to lawsuits?","acceptedAnswer":{"@type":"Answer","text":"It is one of the issues most often listed in ADA demand letters, because it is easy to show with a screenshot and an automated test."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26"><span data-brand>Compliancebell</span></a>
+ <nav><a href="../#checks">What we check</a><a href="../#pricing">Pricing</a><a href="../tools/">Free tools</a><a href="../guides/">Guides</a></nav>
+</div></header>
+<main><section><div class="wrap narrow guide">
+ <p class="crumb"><a href="./">Free tools</a> › Accessibility</p>
+ <p class="kicker">Free tool · Accessibility</p>
+ <h1 style="font-size:clamp(30px,4.4vw,42px)">Website color contrast checker: test your real pages, not one color pair</h1>
+ <p class="lead">Low contrast was the most common accessibility failure in our study of 461 Shopify stores: more than half had it on the homepage. Instead of testing one color pair at a time, we render your pages in a real Chrome browser and check the text people actually see.</p>
+ <div class="tool" id="check">
+ <form id="scan" class="scanform" novalidate data-focus="contrast">
+  <input id="url" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" aria-label="Website address" required>
+  <input id="email" type="email" autocomplete="email" placeholder="you@company.com" aria-label="E-mail for the report" required>
+  <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span>Scan my site free</button>
+ </form>
+ <p class="msg" id="msg" role="status" aria-live="polite"></p>
+ <p class="fine">Free · no account · homepage plus 2 inner pages · report in your inbox in a few minutes</p>
+ </div>
+ <h2>What this checker tests</h2>
+ <ul><li>Every text element against the WCAG 2.2 AA minimum: <b>4.5:1</b> for normal text, <b>3:1</b> for large text (<code>color-contrast</code>)</li><li>Text on top of background colors, including buttons, badges, banners and footers</li><li>How many elements fail, with an example of the HTML so you can find it in your theme</li><li>Plus the rest of the WCAG 2.2 AA automated rules, listed after the contrast result</li></ul>
+ <h2>What the ratios mean</h2>
+ <p>WCAG 2.2 level AA, the standard used in ADA cases and in the European Accessibility Act, asks for a contrast ratio of at least 4.5:1 between text and its background. Large text (about 24px, or 19px bold) needs 3:1. Logos and purely decorative text are exempt. Light grey text on white, white text on pastel buttons and thin text over photos are the usual failures.</p>
+ <h2>Common fixes</h2>
+ <ul>
+<li>Darken the text color one or two steps rather than redesigning: <code>#767676</code> is the lightest grey that passes on white.</li>
+<li>For buttons, test the label against the button color, including the hover state.</li>
+<li>For text over images, add a solid or semi-transparent background behind the text.</li>
+<li>On Shopify and most themes, the colors live in the theme editor's color settings, so one change fixes every page.</li>
+</ul>
+ <h2>What a checker can't judge</h2>
+ <p>Automated contrast tests can't read text inside images and sometimes can't compute the background behind gradients or videos. Those elements are skipped, so check them by eye.</p>
+ <h2>Questions</h2>
+ <details><summary>Isn't a color picker contrast checker enough?</summary><p>It tells you whether one pair of colors passes. A page test finds where failing pairs are actually used, including ones you didn't pick on purpose, like app widgets and banners.</p></details>
+ <details><summary>Does low contrast lead to lawsuits?</summary><p>It is one of the issues most often listed in ADA demand letters, because it is easy to show with a screenshot and an automated test.</p></details>
+ <p class="fine" style="margin-top:28px">Automated testing, not legal advice. A clean result is not proof of compliance.</p>
+ <h2>Guides</h2>
+ <ul><li><a href="../guides/ada-website-compliance-check.html">ADA website compliance check: what an automated test can find</a></li><li><a href="../guides/european-accessibility-act-online-shops.html">European Accessibility Act for online shops: what applies since June 2025</a></li></ul>
+ <h2>Other free tools</h2>
+ <ul><li><a href="gpc-checker.html">GPC checker: does your website honour Global Privacy Control?</a></li><li><a href="cookie-consent-checker.html">Cookie consent checker: what loads before your cookie banner?</a></li><li><a href="website-accessibility-checker.html">Free website accessibility checker (WCAG 2.2 AA)</a></li><li><a href="alt-text-checker.html">Alt text checker: find images without alt text</a></li><li><a href="eu-withdrawal-button-checker.html">EU withdrawal button checker (19 June 2026 rule)</a></li><li><a href="auto-renewal-checker.html">Auto-renewal compliance checker for subscription websites</a></li></ul>
+</div></section></main>
+<footer><div class="wrap row">
+ <span><span data-brand>Compliancebell</span> is an automated testing tool, not a law firm. Nothing here is legal advice.</span>
+ <span><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../accessibility.html">Accessibility</a> · <a href="../tools/">Free tools</a> · <a href="../guides/">Guides</a> · <a href="../research/shopify-store-compliance-study-2026.html">Shopify study</a></span>
+</div></footer>
+<script src="../config.js"></script>
+<script src="../hit.js"></script>
+<script src="../scanform.js"></script>
+</body></html>

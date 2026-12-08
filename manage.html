@@ -10,6 +10,13 @@
   <h1 style="font-size:30px" id="h">Loading…</h1>
   <p class="sub" id="p" style="margin:0"></p>
   <div id="hist"></div>
+  <div id="badgeBox" hidden style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
+   <h2 style="font-size:20px">Show that your site is monitored</h2>
+   <p class="sub" style="margin:0 0 12px">Optional: add this badge to your footer. It tells visitors you check accessibility and privacy every month. It doesn't claim your site is compliant.</p>
+   <p style="margin:0 0 10px"><img src="badge.svg" width="220" height="44" alt="Accessibility and privacy monitored by Compliancebell"></p>
+   <textarea id="badgeCode" readonly rows="3" style="width:100%;font:13px/1.4 ui-monospace,Consolas,monospace;padding:8px;border:1px solid var(--line);border-radius:8px;box-sizing:border-box"></textarea>
+   <button class="btn ghost" id="copyBadge" type="button" style="margin-top:8px">Copy code</button>
+  </div>
   <div id="cancelBox" hidden style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px">
    <h2 style="font-size:20px">Cancel monitoring</h2>
    <p class="sub" style="margin:0 0 12px">Billing stops at the end of the month you've paid for, and you keep getting reports until then. No questions asked.</p>
@@ -55,7 +62,13 @@ async function load() {
   }).join('');
   $('#hist').innerHTML = rows ? `<h2 style="font-size:20px;margin-top:22px">Past reports</h2><p class="fine" style="margin:0 0 6px">Each report was e-mailed to you as a PDF.</p>${rows}` : '';
   $('#cancelBox').hidden = !(s.status === 'active' || s.status === 'past_due') || s.cancel_requested;
+  $('#badgeBox').hidden = s.status !== 'active';
+  $('#badgeCode').value = `<a href="https://compliancebell.com/?ref=badge" target="_blank" rel="noopener"><img src="https://compliancebell.com/badge.svg" width="220" height="44" alt="Accessibility and privacy monitored by Compliancebell"></a>`;
 }
+$('#copyBadge').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#badgeCode').value); } catch { $('#badgeCode').select(); document.execCommand('copy'); }
+  $('#copyBadge').textContent = 'Copied';
+};
 $('#cancel').onclick = async () => {
   $('#cancel').disabled = true;
   try { await rpc('ss_site_cancel', { p_token: t }); $('#msg').className = 'msg ok'; $('#msg').textContent = 'Cancelled. Billing stops at the end of the paid month.'; setTimeout(load, 1200); }
